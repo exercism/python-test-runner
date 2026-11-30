@@ -25,6 +25,7 @@ docker run \
     --read-only \
     --mount type=bind,src="${PWD}/test",dst=/opt/test-runner/test \
     --mount type=tmpfs,dst=/tmp \
-    --workdir /opt/test-runner \
+    --workdir /opt/test-runner/ \
     --entrypoint pytest \
-    exercism/python-test-runner -vv
+    exercism/python-test-runner -v
+
