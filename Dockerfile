@@ -1,4 +1,4 @@
-FROM python:3.13-alpine3.23
+FROM python:3.15.2-alpine3.24
 
 COPY requirements.txt /requirements.txt
 
@@ -30,4 +30,4 @@ RUN mkdir /tmp/warm && echo "def test_x(): assert True" > /tmp/warm/test_warm.py
 
 WORKDIR /opt/test-runner
 
-ENTRYPOINT ["sh", "/opt/test-runner/bin/run.sh" ]
+ENTRYPOINT ["sh", "/opt/test-runner/bin/run.sh"]
