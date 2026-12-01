@@ -8,7 +8,7 @@ RUN apk update && apk upgrade\
 
 
 # Don't write bytecode when Python runs, and don't buffer output.
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTEST_ADDOPTS="-p no:debugging"
 
 # Pip compiles each package to bytecode as it installs it, so every run
 # starts pytest and its dependencies from compiled files instead of compiling
@@ -26,7 +26,7 @@ RUN python3 -m compileall -q --invalidation-mode=checked-hash /opt/test-runner/r
 # This step unsets PYTHONDONTWRITEBYTECODE, because pytest needs it unset to
 # write those files.
 RUN mkdir /tmp/warm && echo "def test_x(): assert True" > /tmp/warm/test_warm.py \
- && PYTHONDONTWRITEBYTECODE= python3 -m pytest --collect-only -q -p no:cacheprovider /tmp/warm && rm -rf /tmp/warm
+ && PYTHONDONTWRITEBYTECODE= python3 -m pytest --collect-only -p no:cacheprovider /tmp/warm && rm -rf /tmp/warm
 
 WORKDIR /opt/test-runner
 
