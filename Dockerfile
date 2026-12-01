@@ -1,4 +1,4 @@
-FROM python:3.15.2-alpine3.24
+FROM python:3.15.2-alpine3.24 AS build
 
 COPY requirements.txt /requirements.txt
 
