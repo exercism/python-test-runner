@@ -2,9 +2,7 @@ FROM python:3.15.2-alpine3.24
 
 COPY requirements.txt /requirements.txt
 
-RUN apk --no-cache add bash\
- && apk cache clean
-
+RUN apk --no-cache add bash
 
 # Don't write bytecode when Python runs, and don't buffer output.
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTEST_ADDOPTS="-p no:debugging"
