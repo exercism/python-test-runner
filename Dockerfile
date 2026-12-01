@@ -2,8 +2,7 @@ FROM python:3.15.2-alpine3.24
 
 COPY requirements.txt /requirements.txt
 
-RUN apk update && apk upgrade\
- && apk --no-cache add bash\
+RUN apk --no-cache add bash\
  && apk cache clean
 
 
