@@ -37,8 +37,13 @@ FROM scratch
 COPY --from=build / /
 
 # A scratch image starts with no settings, so set the base image's and ours again.
+# PYTEST_ADDOPTS turns off pytest plugins that the runner and the track's tests don't use.
+# This removes the debugging (pdb), cache, JUnit XML, pastebin, tmpdir/tmp_path,
+# monkeypatch, recwarn, logging (caplog), warnings and faulthandler plugins, among others.
+# If an exercise's tests need one of those fixtures, take its -p no: entry out.
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 PYTHON_VERSION=3.15.2 \
-    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTEST_ADDOPTS="-p no:debugging"
+    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PYTEST_ADDOPTS="-p no:debugging -p no:cacheprovider -p no:junitxml -p no:pastebin -p no:tmpdir -p no:monkeypatch -p no:recwarn -p no:setuponly -p no:setupplan -p no:unraisableexception -p no:threadexception -p no:warnings -p no:logging -p no:faulthandler -p no:reports"
 
 WORKDIR /opt/test-runner
 
