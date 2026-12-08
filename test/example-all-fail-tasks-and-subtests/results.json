@@ -198,5 +198,17 @@
       "test_code": "input_data = [1, 2, 5, 10]\nresult_data = [(\"Hello, World!\", param) for param in input_data]\n\nfor variant, (param, result) in enumerate(zip(input_data, result_data), start=1):\n    failure_msg=f'Expected: {result} but got something else instead.'\n    with self.subTest(f\"variation #{variant}\", param=param, result=result):\n        self.assertEqual(hello(param), result, msg=failure_msg)",
       "task_id": 2
     }
+  ],
+  "lints": [
+    {
+      "message": "Unused argument 'param'",
+      "file": "example_all_fail_tasks_and_subtests.py",
+      "start_line": 4,
+      "start_column": 11,
+      "end_line": 4,
+      "end_column": 16,
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
+    }
   ]
 }

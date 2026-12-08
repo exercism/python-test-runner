@@ -2,5 +2,23 @@
   "version": 3,
   "status": "error",
   "message": "ImportError: \n\nMISSING FUNCTION --> In your 'hello_world.py' file, we can not find or import the function named 'hello_world()'. \nThe tests for this first exercise expect a function that returns the string \"Hello, World!\"\n\nDid you use print(\"Hello, World!\") instead?",
-  "tests": []
+  "tests": [],
+  "lints": [
+    {
+      "message": "Missing module docstring",
+      "file": "example_hello_world_function_import_error.py",
+      "start_line": 1,
+      "start_column": 1,
+      "rule": "C0114",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-module-docstring.html"
+    },
+    {
+      "message": "Trailing newlines",
+      "file": "example_hello_world_function_import_error.py",
+      "start_line": 2,
+      "start_column": 1,
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
+    }
+  ]
 }

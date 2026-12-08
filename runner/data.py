@@ -115,6 +115,7 @@ class Results:
     status: Status = Status.PASS
     message: Message = None
     tests: List[Test] = field(default_factory=list)
+    lints: List[dict] = field(default_factory=list)
 
     def add(self, test: Test) -> None:
         """
@@ -143,6 +144,9 @@ class Results:
         result = {}
         for key, value in items:
             if key == "_output" or key in {"message", "output", "subtest"} and value in (None, "", " "):
+                continue
+
+            if key == "lints" and not value:
                 continue
 
             if isinstance(value, Status):

@@ -312,5 +312,85 @@
       "test_code": "\"\"\"All variations of this should fail and appear in the test report.\n   - All variations should have output.\n   - All output should have truncation warnings.\n\"\"\"\n\ntemp = 10\nthreshold = 10000\ntest_data = ((399, 'LOW'), (300, 'LOW'), (1, 'LOW'),\n             (0, 'LOW'), (901, 'NORMAL'), (1000, 'NORMAL'),\n             (1099, 'NORMAL'), (899, 'LOW'), (700, 'LOW'),\n             (400, 'LOW'), (1101, 'DANGER'), (1200, 'DANGER'))\n\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with self.subTest(f'variation #{variant}', temp=temp, neutrons_per_second=neutrons_per_second,\n                      threshold=threshold, expected=expected):\n\n        # pylint: disable=assignment-from-no-return\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = (f'Expected {expected} but returned {actual_result} with T={temp}, '\n                           f'neutrons={neutrons_per_second}, threshold={threshold}')\n        self.assertEqual(actual_result, expected, failure_message)",
       "task_id": 3
     }
+  ],
+  "lints": [
+    {
+      "message": "Missing function or method docstring",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 25,
+      "start_column": 1,
+      "end_line": 25,
+      "end_column": 28,
+      "rule": "C0116",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-function-docstring.html"
+    },
+    {
+      "message": "Unnecessary \"elif\" after \"return\", replace only that \"elif\" with \"if\"",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 27,
+      "start_column": 5,
+      "end_line": 33,
+      "end_column": 21,
+      "rule": "R1705",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/no-else-return.html"
+    },
+    {
+      "message": "Missing function or method docstring",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 36,
+      "start_column": 1,
+      "end_line": 36,
+      "end_column": 23,
+      "rule": "C0116",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-function-docstring.html"
+    },
+    {
+      "message": "Redundant comparison - percentage_value < percentage_value",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 40,
+      "start_column": 8,
+      "end_line": 40,
+      "end_column": 43,
+      "rule": "R0124",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/comparison-with-itself.html"
+    },
+    {
+      "message": "Unused argument 'temperature'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 50,
+      "start_column": 15,
+      "end_line": 50,
+      "end_column": 26,
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
+    },
+    {
+      "message": "Unused argument 'neutrons_produced_per_second'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 50,
+      "start_column": 28,
+      "end_line": 50,
+      "end_column": 56,
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
+    },
+    {
+      "message": "Unused argument 'threshold'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 50,
+      "start_column": 58,
+      "end_line": 50,
+      "end_column": 67,
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
+    },
+    {
+      "message": "Trailing newlines",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "start_line": 65,
+      "start_column": 1,
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
+    }
   ]
 }
