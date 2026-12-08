@@ -5,24 +5,18 @@
   "tests": [],
   "lints": [
     {
-      "code": "C0114",
-      "symbol": "missing-module-docstring",
       "message": "Missing module docstring",
       "file": "example_hello_world_function_import_error.py",
-      "line": 1,
-      "column": 0,
-      "end_line": null,
-      "end_column": null
+      "start_line": 1,
+      "start_column": 1,
+      "rule": "C0114"
     },
     {
-      "code": "C0305",
-      "symbol": "trailing-newlines",
       "message": "Trailing newlines",
       "file": "example_hello_world_function_import_error.py",
-      "line": 2,
-      "column": 0,
-      "end_line": null,
-      "end_column": null
+      "start_line": 2,
+      "start_column": 1,
+      "rule": "C0305"
     }
   ]
 }

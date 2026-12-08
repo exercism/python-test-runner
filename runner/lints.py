@@ -34,14 +34,25 @@ def lint(files: List[Path]) -> List[dict]:
         for finding in python_linter.lint(source, path.name):
             if finding.symbol == "syntax-error":
                 continue
-            findings.append({
-                "code": finding.id,
-                "symbol": finding.symbol,
-                "message": finding.message,
-                "file": path.name,
-                "line": finding.line,
-                "column": finding.column,
-                "end_line": finding.end_line,
-                "end_column": finding.end_column,
-            })
+            findings.append(_lint_json(finding, path.name))
     return findings
+
+
+def _lint_json(finding, filename: str) -> dict:
+    """
+    The finding in the shape of the test runner interface's lints.
+
+    The linter counts columns from 0, as Pylint does, and the interface counts them from 1.
+    A finding about a whole line or file has no end.
+    """
+    lint = {
+        "message": finding.message,
+        "file": filename,
+        "start_line": finding.line,
+        "start_column": finding.column + 1,
+    }
+    if finding.end_line is not None and finding.end_column is not None:
+        lint["end_line"] = finding.end_line
+        lint["end_column"] = finding.end_column + 1
+    lint["rule"] = finding.id
+    return lint

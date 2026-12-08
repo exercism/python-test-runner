@@ -183,34 +183,27 @@
   ],
   "lints": [
     {
-      "code": "R1705",
-      "symbol": "no-else-return",
       "message": "Unnecessary \"else\" after \"return\", remove the \"else\" and de-indent the code inside it",
       "file": "example_partial_failure_with_subtests.py",
-      "line": 5,
-      "column": 4,
+      "start_line": 5,
+      "start_column": 5,
       "end_line": 8,
-      "end_column": 39
+      "end_column": 40,
+      "rule": "R1705"
     },
     {
-      "code": "C0325",
-      "symbol": "superfluous-parens",
       "message": "Unnecessary parens after 'return' keyword",
       "file": "example_partial_failure_with_subtests.py",
-      "line": 6,
-      "column": 0,
-      "end_line": null,
-      "end_column": null
+      "start_line": 6,
+      "start_column": 1,
+      "rule": "C0325"
     },
     {
-      "code": "C0305",
-      "symbol": "trailing-newlines",
       "message": "Trailing newlines",
       "file": "example_partial_failure_with_subtests.py",
-      "line": 9,
-      "column": 0,
-      "end_line": null,
-      "end_column": null
+      "start_line": 9,
+      "start_column": 1,
+      "rule": "C0305"
     }
   ]
 }

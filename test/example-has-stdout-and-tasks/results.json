@@ -40,14 +40,13 @@
   ],
   "lints": [
     {
-      "code": "C0116",
-      "symbol": "missing-function-docstring",
       "message": "Missing function or method docstring",
       "file": "example_has_stdout_and_tasks.py",
-      "line": 8,
-      "column": 0,
+      "start_line": 8,
+      "start_column": 1,
       "end_line": 8,
-      "end_column": 17
+      "end_column": 18,
+      "rule": "C0116"
     }
   ]
 }
