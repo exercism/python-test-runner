@@ -189,21 +189,24 @@
       "start_column": 5,
       "end_line": 8,
       "end_column": 40,
-      "rule": "R1705"
+      "rule": "R1705",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/no-else-return.html"
     },
     {
       "message": "Unnecessary parens after 'return' keyword",
       "file": "example_partial_failure_with_subtests.py",
       "start_line": 6,
       "start_column": 1,
-      "rule": "C0325"
+      "rule": "C0325",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/superfluous-parens.html"
     },
     {
       "message": "Trailing newlines",
       "file": "example_partial_failure_with_subtests.py",
       "start_line": 9,
       "start_column": 1,
-      "rule": "C0305"
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
     }
   ]
 }

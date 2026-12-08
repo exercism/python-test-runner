@@ -6,6 +6,17 @@ from typing import List
 
 from .data import Slug
 
+# Pylint's documentation groups its pages by the first letter of each check's ID.
+DOCS_CATEGORIES = {
+    "C": "convention",
+    "R": "refactor",
+    "W": "warning",
+    "E": "error",
+    "F": "fatal",
+    "I": "information",
+}
+DOCS_URL = "https://pylint.readthedocs.io/en/stable/user_guide/messages/{category}/{symbol}.html"
+
 
 def solution_files(slug: Slug, indir: Path, config_data: dict) -> List[Path]:
     """
@@ -55,4 +66,7 @@ def _lint_json(finding, filename: str) -> dict:
         lint["end_line"] = finding.end_line
         lint["end_column"] = finding.end_column + 1
     lint["rule"] = finding.id
+    category = DOCS_CATEGORIES.get(finding.id[:1])
+    if category:
+        lint["url"] = DOCS_URL.format(category=category, symbol=finding.symbol)
     return lint

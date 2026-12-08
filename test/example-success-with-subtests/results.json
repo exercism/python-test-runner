@@ -227,7 +227,8 @@
       "start_column": 5,
       "end_line": 5,
       "end_column": 10,
-      "rule": "W0127"
+      "rule": "W0127",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/self-assigning-variable.html"
     }
   ]
 }

@@ -207,7 +207,8 @@
       "start_column": 11,
       "end_line": 4,
       "end_column": 16,
-      "rule": "W0613"
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
     }
   ]
 }

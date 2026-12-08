@@ -9,14 +9,16 @@
       "file": "example_hello_world_function_import_error.py",
       "start_line": 1,
       "start_column": 1,
-      "rule": "C0114"
+      "rule": "C0114",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-module-docstring.html"
     },
     {
       "message": "Trailing newlines",
       "file": "example_hello_world_function_import_error.py",
       "start_line": 2,
       "start_column": 1,
-      "rule": "C0305"
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
     }
   ]
 }

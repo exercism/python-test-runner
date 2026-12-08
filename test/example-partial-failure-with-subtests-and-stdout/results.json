@@ -321,7 +321,8 @@
       "start_column": 1,
       "end_line": 25,
       "end_column": 28,
-      "rule": "C0116"
+      "rule": "C0116",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-function-docstring.html"
     },
     {
       "message": "Unnecessary \"elif\" after \"return\", replace only that \"elif\" with \"if\"",
@@ -330,7 +331,8 @@
       "start_column": 5,
       "end_line": 33,
       "end_column": 21,
-      "rule": "R1705"
+      "rule": "R1705",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/no-else-return.html"
     },
     {
       "message": "Missing function or method docstring",
@@ -339,7 +341,8 @@
       "start_column": 1,
       "end_line": 36,
       "end_column": 23,
-      "rule": "C0116"
+      "rule": "C0116",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-function-docstring.html"
     },
     {
       "message": "Redundant comparison - percentage_value < percentage_value",
@@ -348,7 +351,8 @@
       "start_column": 8,
       "end_line": 40,
       "end_column": 43,
-      "rule": "R0124"
+      "rule": "R0124",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/comparison-with-itself.html"
     },
     {
       "message": "Unused argument 'temperature'",
@@ -357,7 +361,8 @@
       "start_column": 15,
       "end_line": 50,
       "end_column": 26,
-      "rule": "W0613"
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
     },
     {
       "message": "Unused argument 'neutrons_produced_per_second'",
@@ -366,7 +371,8 @@
       "start_column": 28,
       "end_line": 50,
       "end_column": 56,
-      "rule": "W0613"
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
     },
     {
       "message": "Unused argument 'threshold'",
@@ -375,14 +381,16 @@
       "start_column": 58,
       "end_line": 50,
       "end_column": 67,
-      "rule": "W0613"
+      "rule": "W0613",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/unused-argument.html"
     },
     {
       "message": "Trailing newlines",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "start_line": 65,
       "start_column": 1,
-      "rule": "C0305"
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
     }
   ]
 }
