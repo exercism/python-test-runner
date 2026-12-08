@@ -320,7 +320,9 @@
       "message": "Missing function or method docstring",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 25,
-      "column": 0
+      "column": 0,
+      "end_line": 25,
+      "end_column": 27
     },
     {
       "code": "R1705",
@@ -328,7 +330,9 @@
       "message": "Unnecessary \"elif\" after \"return\", replace only that \"elif\" with \"if\"",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 27,
-      "column": 4
+      "column": 4,
+      "end_line": 33,
+      "end_column": 20
     },
     {
       "code": "C0116",
@@ -336,7 +340,9 @@
       "message": "Missing function or method docstring",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 36,
-      "column": 0
+      "column": 0,
+      "end_line": 36,
+      "end_column": 22
     },
     {
       "code": "R0124",
@@ -344,7 +350,9 @@
       "message": "Redundant comparison - percentage_value < percentage_value",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 40,
-      "column": 7
+      "column": 7,
+      "end_line": 40,
+      "end_column": 42
     },
     {
       "code": "W0613",
@@ -352,7 +360,9 @@
       "message": "Unused argument 'temperature'",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 50,
-      "column": 14
+      "column": 14,
+      "end_line": 50,
+      "end_column": 25
     },
     {
       "code": "W0613",
@@ -360,7 +370,9 @@
       "message": "Unused argument 'neutrons_produced_per_second'",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 50,
-      "column": 27
+      "column": 27,
+      "end_line": 50,
+      "end_column": 55
     },
     {
       "code": "W0613",
@@ -368,7 +380,9 @@
       "message": "Unused argument 'threshold'",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 50,
-      "column": 57
+      "column": 57,
+      "end_line": 50,
+      "end_column": 66
     },
     {
       "code": "C0305",
@@ -376,7 +390,9 @@
       "message": "Trailing newlines",
       "file": "example_partial_failure_with_subtests_and_stdout.py",
       "line": 65,
-      "column": 0
+      "column": 0,
+      "end_line": null,
+      "end_column": null
     }
   ]
 }

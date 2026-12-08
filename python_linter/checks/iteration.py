@@ -104,7 +104,7 @@ def consider_using_dict_items_in_comprehension(node, module):
         if (isinstance(subscript.value, (ast.Name, ast.Attribute)) and isinstance(subscript.slice, ast.Name)
                 and subscript.slice.id == node.target.id and source(subscript.value) == name):
             # Astroid gives a comprehension no line of its own, so Pylint reports the line of its target.
-            yield "consider-using-dict-items", node.target, None
+            yield "consider-using-dict-items", node.target.lineno, None
             return
 
 

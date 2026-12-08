@@ -48,7 +48,15 @@ def _check_test(node, test, module):
     if kind == "function":
         yield "missing-parentheses-for-call-in-test", test, None
     if kind:
-        yield "using-constant-test", test, None
+        yield "using-constant-test", (node if _holds_generator_call(test, module) else test), None
+
+
+def _holds_generator_call(test, module):
+    """True for a name assigned from a call that returns only generators. Pylint then points at the whole `if`."""
+    if not isinstance(test, ast.Name):
+        return False
+    value = assigned_value(single_binding(test.id, test, module))
+    return isinstance(value, ast.Call) and _returns_only_generators(value, module)
 
 
 def _always_true_kind(test, module, depth=0):

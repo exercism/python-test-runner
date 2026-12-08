@@ -17,5 +17,5 @@ def invalid_character_sub(node, module):
         # Pylint skips a character at the very start of a line.
         column = line.find(SUB, 1)
         while column != -1:
-            yield "invalid-character-sub", (number, column + 1), None
+            yield "invalid-character-sub", (number, column + 1, number, column + 2), None
             column = line.find(SUB, column + 1)

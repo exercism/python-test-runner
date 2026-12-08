@@ -71,7 +71,7 @@ def continue_in_finally(node, module):
 @on(ast.For, ast.While)
 def useless_else_on_loop(node, module):
     if node.orelse and not _loop_exits_early(node):
-        yield "useless-else-on-loop", node.orelse[0].lineno - 1, None
+        yield "useless-else-on-loop", (node.orelse[0].lineno - 1, node), None
 
 
 def _code_after(statement):

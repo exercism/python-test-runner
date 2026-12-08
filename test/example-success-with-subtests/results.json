@@ -226,7 +226,9 @@
       "message": "Assigning the same variable 'param' to itself",
       "file": "example_success_with_subtests.py",
       "line": 5,
-      "column": 4
+      "column": 4,
+      "end_line": 5,
+      "end_column": 9
     }
   ]
 }

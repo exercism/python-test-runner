@@ -301,7 +301,9 @@
          "message":"Missing function or method docstring",
          "file":"example_has_stdout_tasks_and_subtests.py",
          "line":8,
-         "column":0
+         "column":0,
+         "end_line":8,
+         "end_column":17
       }
    ]
 }

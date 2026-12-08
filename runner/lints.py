@@ -41,5 +41,7 @@ def lint(files: List[Path]) -> List[dict]:
                 "file": path.name,
                 "line": finding.line,
                 "column": finding.column,
+                "end_line": finding.end_line,
+                "end_column": finding.end_column,
             })
     return findings

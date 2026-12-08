@@ -46,8 +46,13 @@ class Checker:
         self._in_loop = {}
 
     def add(self, symbol, node, argument):
-        where = node if hasattr(node, "lineno") else (self.scopes.fromlineno(node), 0)
+        where = node if hasattr(node, "lineno") else self._arguments_span(node)
         self.findings.append((symbol, where, argument))
+
+    def _arguments_span(self, node):
+        """Astroid gives a function's arguments, as a whole, an empty span at the start of the line."""
+        line = self.scopes.fromlineno(node)
+        return (line, 0, line, 0) if isinstance(node, ast.arguments) else (line, 0)
 
     def run(self):
         preorder, positions = self.scopes.preorder()

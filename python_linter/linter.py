@@ -7,6 +7,7 @@ import warnings
 from .finding import Finding
 from .messages import MESSAGES
 from .module import Module
+from .positions import span
 from .registry import HANDLERS, load_checks
 
 load_checks()
@@ -43,23 +44,19 @@ def _lint(source, filename, strict):
             try:
                 for node in nodes:
                     for symbol, where, arguments in check(node, module) or ():
-                        findings.append(finding(symbol, where, arguments))
+                        findings.append(finding(symbol, where, arguments, module))
             except Exception:
                 if strict:
                     raise
     findings = [found for found in findings if not suppressions.suppresses(found)]
     findings += [finding("unknown-option-value", line, (action, name))
                  for line, action, name in suppressions.unknown_options]
-    return sorted(findings)
+    return sorted(findings, key=lambda found: found[:5])
 
 
-def finding(symbol, where, arguments=None):
+def finding(symbol, where, arguments=None, module=None):
     """Build a Finding. `arguments` fills the %s places in the message's text."""
-    if isinstance(where, int):
-        line, column = where, 0
-    elif isinstance(where, tuple):
-        line, column = where
-    else:
-        line, column = where.lineno, where.col_offset
     id, text = MESSAGES[symbol]
-    return Finding(line, column, id, symbol, text % arguments if arguments is not None else text)
+    message = text % arguments if arguments is not None else text
+    line, column, end_line, end_column = span(where, module)
+    return Finding(line, column, id, symbol, message, end_line, end_column)

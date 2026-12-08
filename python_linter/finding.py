@@ -10,3 +10,5 @@ class Finding(NamedTuple):
     id: str
     symbol: str
     message: str
+    end_line: int | None = None
+    end_column: int | None = None

@@ -176,7 +176,7 @@ def is_parenthesized(tokens, index):
 def redundant_u_prefix(node, module):
     if node.kind == "u" and isinstance(node.value, str) and not isinstance(node.parent, ast.JoinedStr):
         if not is_docstring(node):
-            yield "redundant-u-string-prefix", node, None
+            yield "redundant-u-string-prefix", (node.lineno, node.col_offset), None
 
 
 def is_docstring(node):

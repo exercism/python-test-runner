@@ -10,7 +10,9 @@
       "message": "Missing module docstring",
       "file": "example_hello_world_function_import_error.py",
       "line": 1,
-      "column": 0
+      "column": 0,
+      "end_line": null,
+      "end_column": null
     },
     {
       "code": "C0305",
@@ -18,7 +20,9 @@
       "message": "Trailing newlines",
       "file": "example_hello_world_function_import_error.py",
       "line": 2,
-      "column": 0
+      "column": 0,
+      "end_line": null,
+      "end_column": null
     }
   ]
 }

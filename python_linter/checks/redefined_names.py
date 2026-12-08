@@ -54,13 +54,13 @@ def redefined_except_name(node, module):
 def redefined_module_builtins(globals_):
     for name, bindings in globals_.items():
         if name in BUILTINS and name != "__doc__" and not _from_redefining_module(bindings[0]):
-            yield "redefined-builtin", (bindings[0].line, bindings[0].node.col_offset), name
+            yield "redefined-builtin", (bindings[0].line, bindings[0].node), name
 
 
 def redefined_in_function(function, scopes, globals_):
     for name, bindings in scopes.get(function, {}).items():
         binding = bindings[0]
-        where = (binding.line, binding.node.col_offset)
+        where = _place(function, binding)
         if name in globals_:
             definitions = globals_[name]
             if _hides_outer_definition(definitions, globals_) and not _ignored(binding, name):
@@ -68,6 +68,14 @@ def redefined_in_function(function, scopes, globals_):
         elif (name in BUILTINS and not _from_redefining_module(binding)
                 and not _keeps_overridden_argument(function, binding, name, scopes, globals_)):
             yield "redefined-builtin", where, name
+
+
+def _place(function, binding):
+    """Astroid has no node for `*args` or `**kwargs`, so Pylint points at an empty span at the start of the line."""
+    arguments = getattr(function, "args", None)
+    if arguments is not None and binding.node in (arguments.vararg, arguments.kwarg):
+        return binding.line, 0, binding.line, 0
+    return binding.line, binding.node
 
 
 def redefined_special_attribute(statement, globals_):

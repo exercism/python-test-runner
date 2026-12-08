@@ -13,6 +13,7 @@ from ..classes.inferred import (
 )
 from ..config import BAD_NAME_PATTERNS, BAD_NAMES, GOOD_NAMES
 from ..module import per_file
+from ..names import qualified_name
 from ..naming_styles import (HUMAN_READABLE, assignment_of, enum_member_names, is_class_variable_final, is_final,
                            is_property, is_type_alias_annotation, module_level_name_type, redefines_import,
                            style_hint)
@@ -20,6 +21,7 @@ from ..registry import on
 from ..values.inference import infer
 
 FRAMES = (ast.Module, *DEFINITIONS, ast.Lambda)
+NOT_FIELDS = frozenset({"typing.ClassVar", "dataclasses.KW_ONLY"})
 TYPE_PARAMETERS = {ast.TypeVar: "typevar", ast.ParamSpec: "paramspec", ast.TypeVarTuple: "typevartuple"}
 
 
@@ -94,7 +96,20 @@ def check_bound_name(name, node, statement, module):
             exempt = partial(_infers_to_class, statement.value, module) if isinstance(statement, ast.Assign) else None
             yield from check_name("variable", name, node, exempt=exempt)
     elif isinstance(frame, ast.ClassDef) and not defined_in_ancestors(frame, name, module):
-        yield from check_name(class_level_name_type(name, node, frame, module), name, node)
+        yield from check_name(class_level_name_type(name, node, frame, module), name,
+                              _class_level_place(node, statement, frame, module))
+
+
+def _class_level_place(node, statement, frame, module):
+    """Astroid rebuilds the fields of a dataclass, and the rebuilt names have no end."""
+    if isinstance(statement, ast.AnnAssign) and is_dataclass(frame) and _is_field(statement.annotation, module):
+        return node.lineno, node.col_offset
+    return node
+
+
+def _is_field(annotation, module):
+    target = annotation.value if isinstance(annotation, ast.Subscript) else annotation
+    return qualified_name(target, module) not in NOT_FIELDS
 
 
 def check_module_level_name(node, statement, module):
