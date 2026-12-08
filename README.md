@@ -30,6 +30,6 @@ After the tests have run, the runner lints the solution's files with Exercism's 
 
 The findings go into `results.json` under a top-level `lints` key, in the shape set by the test runner interface. Each one has `message`, `file`, `start_line`, `start_column`, `end_line`, `end_column` and `rule` (the Pylint ID, such as `C0104`). Lines and columns count from 1, and the end is the position just after the last character. The linter counts columns from 0, as Pylint does, so the runner adds 1. A finding about a whole line or file has no `end_line` or `end_column`. If there are no findings, `results.json` has no `lints` key.
 
-The linter lives in `python_linter/`. It is a copy of the `python_linter` package from the `exercism/python-linter` repo, which is licensed under the GPL, version 2 or later (see `python_linter/LICENSE` and `python_linter/NOTICE`). `python_linter/VERSION` holds the commit it was copied from. To update it, run `bin/update-linter.sh <path/to/python-linter>`.
+The linter is the [`exercism-linter`](https://pypi.org/project/exercism-linter/) package from [exercism/python-linter](https://github.com/exercism/python-linter), pinned in `requirements.txt`. To update it, change the pinned version.
 
   [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
