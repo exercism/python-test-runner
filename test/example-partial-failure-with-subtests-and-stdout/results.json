@@ -312,5 +312,71 @@
       "test_code": "\"\"\"All variations of this should fail and appear in the test report.\n   - All variations should have output.\n   - All output should have truncation warnings.\n\"\"\"\n\ntemp = 10\nthreshold = 10000\ntest_data = ((399, 'LOW'), (300, 'LOW'), (1, 'LOW'),\n             (0, 'LOW'), (901, 'NORMAL'), (1000, 'NORMAL'),\n             (1099, 'NORMAL'), (899, 'LOW'), (700, 'LOW'),\n             (400, 'LOW'), (1101, 'DANGER'), (1200, 'DANGER'))\n\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with self.subTest(f'variation #{variant}', temp=temp, neutrons_per_second=neutrons_per_second,\n                      threshold=threshold, expected=expected):\n\n        # pylint: disable=assignment-from-no-return\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = (f'Expected {expected} but returned {actual_result} with T={temp}, '\n                           f'neutrons={neutrons_per_second}, threshold={threshold}')\n        self.assertEqual(actual_result, expected, failure_message)",
       "task_id": 3
     }
+  ],
+  "lints": [
+    {
+      "code": "C0116",
+      "symbol": "missing-function-docstring",
+      "message": "Missing function or method docstring",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 25,
+      "column": 0
+    },
+    {
+      "code": "R1705",
+      "symbol": "no-else-return",
+      "message": "Unnecessary \"elif\" after \"return\", replace only that \"elif\" with \"if\"",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 27,
+      "column": 4
+    },
+    {
+      "code": "C0116",
+      "symbol": "missing-function-docstring",
+      "message": "Missing function or method docstring",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 36,
+      "column": 0
+    },
+    {
+      "code": "R0124",
+      "symbol": "comparison-with-itself",
+      "message": "Redundant comparison - percentage_value < percentage_value",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 40,
+      "column": 7
+    },
+    {
+      "code": "W0613",
+      "symbol": "unused-argument",
+      "message": "Unused argument 'temperature'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 50,
+      "column": 14
+    },
+    {
+      "code": "W0613",
+      "symbol": "unused-argument",
+      "message": "Unused argument 'neutrons_produced_per_second'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 50,
+      "column": 27
+    },
+    {
+      "code": "W0613",
+      "symbol": "unused-argument",
+      "message": "Unused argument 'threshold'",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 50,
+      "column": 57
+    },
+    {
+      "code": "C0305",
+      "symbol": "trailing-newlines",
+      "message": "Trailing newlines",
+      "file": "example_partial_failure_with_subtests_and_stdout.py",
+      "line": 65,
+      "column": 0
+    }
   ]
 }

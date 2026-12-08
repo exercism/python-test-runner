@@ -198,5 +198,15 @@
       "test_code": "input_data = [1, 2, 5, 10]\nresult_data = [(\"Hello, World!\", param) for param in input_data]\n\nfor variant, (param, result) in enumerate(zip(input_data, result_data), start=1):\n    failure_msg=f'Expected: {result} but got something else instead.'\n    with self.subTest(f\"variation #{variant}\", param=param, result=result):\n        self.assertEqual(hello(param), result, msg=failure_msg)",
       "task_id": 2
     }
+  ],
+  "lints": [
+    {
+      "code": "W0613",
+      "symbol": "unused-argument",
+      "message": "Unused argument 'param'",
+      "file": "example_all_fail_tasks_and_subtests.py",
+      "line": 4,
+      "column": 10
+    }
   ]
 }

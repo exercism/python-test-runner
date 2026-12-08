@@ -25,4 +25,11 @@ To run the tests of an arbitrary exercise using the Docker container, do the fol
 
 **Note**: the solution and output directory's **MUST** be relative paths!
 
+## Lints
+After the tests have run, the runner lints the solution's files with Exercism's Python linter, which gives the same findings as the Pylint checks in the Python analyzer. The files are the ones listed under `files.solution` in `.meta/config.json`, or `<exercise_slug>.py` when the config lists none.
+
+The findings go into `results.json` under a top-level `lints` key. Each one has `code`, `symbol`, `message`, `file`, `line` and `column`. If there are no findings, `results.json` has no `lints` key.
+
+The linter lives in `python_linter/`. It is a copy of the `python_linter` package from the `exercism/python-linter` repo, which is licensed under the GPL, version 2 or later (see `python_linter/LICENSE` and `python_linter/NOTICE`). `python_linter/VERSION` holds the commit it was copied from. To update it, run `bin/update-linter.sh <path/to/python-linter>`.
+
   [golden]: https://ro-che.info/articles/2017-12-04-golden-tests

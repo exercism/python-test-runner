@@ -37,5 +37,15 @@
       "test_code": "self.assertEqual(other(), \"Hello, World!\")",
       "task_id": 0
     }
+  ],
+  "lints": [
+    {
+      "code": "C0116",
+      "symbol": "missing-function-docstring",
+      "message": "Missing function or method docstring",
+      "file": "example_has_stdout.py",
+      "line": 8,
+      "column": 0
+    }
   ]
 }

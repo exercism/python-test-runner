@@ -12,6 +12,7 @@ import shutil
 import pytest
 
 from .data import Slug, Directory, Hierarchy, Results, Test
+from .lints import lint, solution_files
 from .sort import TestOrder
 
 
@@ -225,6 +226,7 @@ def run(slug: Slug, indir: Directory, outdir: Directory, args: List[str]) -> Non
     Run the tests for the given exercise and produce a results.json.
     """
     test_files = []
+    config_data = {}
     config_file = indir.joinpath(".meta").joinpath("config.json")
 
     if config_file.is_file():
@@ -241,7 +243,8 @@ def run(slug: Slug, indir: Directory, outdir: Directory, args: List[str]) -> Non
     reporter = ResultsReporter()
     pytest.main(_sanitize_args(args or []) + [str(tf) for tf in test_files], plugins=[reporter])
 
-    # dump the report
+    # add the linter's findings and dump the report
+    reporter.results.lints = lint(solution_files(slug, indir, config_data))
     out_file.write_text(reporter.results.as_json())
 
     # remove cache directories
