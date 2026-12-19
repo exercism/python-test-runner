@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Meant to be run from inside python-test-runner container,
-where this track repo is mounted at /python
+with the Python track checkout as the working directory.
 """
 import argparse
 from functools import wraps
@@ -17,7 +17,7 @@ from data import Config, ExerciseConfig, ExerciseInfo, ExerciseStatus
 # Allow high-performance tests to be skipped
 ALLOW_SKIP = ['alphametics', 'largest-series-product']
 
-TEST_RUNNER_DIR = Path('/workspace')
+TEST_RUNNER_DIR = Path(__file__).resolve().parents[1]
 
 RUNNERS = {}
 
@@ -121,24 +121,24 @@ def run_with_pytest(_exercise, workdir, quiet: bool = False) -> int:
 @runner('test-runner')
 def run_with_test_runner(exercise, workdir, quiet: bool = False) -> int:
     kwargs = {}
+
     if quiet:
         kwargs['stdout'] = subprocess.DEVNULL
         kwargs['stderr'] = subprocess.DEVNULL
-    if TEST_RUNNER_DIR.is_dir():
         kwargs['cwd'] = str(TEST_RUNNER_DIR)
-        args = ['./bin/run.sh', exercise.slug, workdir, workdir]
-    else:
-        args = [
-            'docker-compose',
-            'run',
-            '-w', str(TEST_RUNNER_DIR),
-            '--entrypoint', './bin/run.sh',
-            '-v', f'{workdir}:/{exercise.slug}',
-            'test-runner',
-            exercise.slug,
-            f'/{exercise.slug}',
-            f'/{exercise.slug}',
-        ]
+        args = [str(TEST_RUNNER_DIR / 'bin' / 'run.sh'), exercise.slug, workdir, workdir]
+    # else:
+    #     args = [
+    #         'docker-compose',
+    #         'run',
+    #         '-w', str(TEST_RUNNER_DIR),
+    #         '--entrypoint', './bin/run.sh',
+    #         '-v', f'{workdir}:/{exercise.slug}',
+    #         'test-runner',
+    #         exercise.slug,
+    #         f'/{exercise.slug}',
+    #         f'/{exercise.slug}',
+    #     ]
     subprocess.run(args, **kwargs)
     results_file = workdir / 'results.json'
     if results_file.is_file():
