@@ -77,5 +77,5 @@ jobs:
       - name: Check Exercise Examples against Tests Using Test Runner
         run: |
           cd python
-          ../bin/test_exercises.py --runner test-runner
+          ./bin/test_exercises.py --runner test-runner
           
