@@ -74,6 +74,7 @@ jobs:
         run: |
           docker run --rm
           -v "$GITHUB_WORKSPACE:/workspace"
+#          -v "$GITHUB_WORKSPACE:/opt/test-runner"
           -w /workspace
           --entrypoint sh
           exercism/python-test-runner -c '
