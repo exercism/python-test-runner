@@ -125,20 +125,10 @@ def run_with_test_runner(exercise, workdir, quiet: bool = False) -> int:
     if quiet:
         kwargs['stdout'] = subprocess.DEVNULL
         kwargs['stderr'] = subprocess.DEVNULL
-        kwargs['cwd'] = str(TEST_RUNNER_DIR)
-        args = [str(TEST_RUNNER_DIR / 'bin' / 'run.sh'), exercise.slug, workdir, workdir]
-    # else:
-    #     args = [
-    #         'docker-compose',
-    #         'run',
-    #         '-w', str(TEST_RUNNER_DIR),
-    #         '--entrypoint', './bin/run.sh',
-    #         '-v', f'{workdir}:/{exercise.slug}',
-    #         'test-runner',
-    #         exercise.slug,
-    #         f'/{exercise.slug}',
-    #         f'/{exercise.slug}',
-    #     ]
+
+    kwargs['cwd'] = str(TEST_RUNNER_DIR)
+    args = [str(TEST_RUNNER_DIR / 'bin' / 'run.sh'), exercise.slug, workdir, workdir]
+
     subprocess.run(args, **kwargs)
     results_file = workdir / 'results.json'
     if results_file.is_file():
