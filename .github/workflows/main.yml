@@ -76,6 +76,7 @@ jobs:
 
       - name: Check Exercise Examples against Tests Using Test Runner
         run: |
+          ln -sfn "$GITHUB_WORKSPACE" /opt/test-runner
           cd python
           ./bin/test_exercises.py --runner test-runner
           
