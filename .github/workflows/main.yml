@@ -13,7 +13,7 @@ on:
 jobs:
   build:
     name: Test Runner
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -33,14 +33,34 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Run Tests in Docker
+      - name: Run Tests for the Runner in Docker
         run: bin/run-tests-in-docker.sh
+
+      - name: Checkout Exercises
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: exercism/python
+          ref: main
+          path: 'python'
+
+      - name: Validate Track Exercises Using the Runner
+        run: | 
+          docker run --rm \
+          --network none \
+          --read-only \
+          --mount type=bind,src="$GITHUB_WORKSPACE/python",dst=/python,readonly \
+          --mount type=tmpfs,dst=/tmp \
+          --workdir /python \
+          --entrypoint python3  \
+          exercism/python-test-runner \
+          /opt/test-runner/bin/test_exercises.py --runner test-runner
 
   housekeeping:
     name: Python Content Validation
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
+    needs: build
     container:
-      image: python:3.13.5-alpine3.22
+      image: python:3.15.2-alpine3.24
     steps:
       - name: Checkout Runner Code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -62,10 +82,11 @@ jobs:
       - name: Install Dependencies
         run: |
           pip install -r requirements-generator.txt
-          
+
       - name: Generate Tests from Templates
+        working-directory: python
         run: |
-          bin/generate_tests.py --verbose -p ./problem-specifications --check
+          ../bin/generate_tests.py --verbose -p ../problem-specifications --check
 
       - name: Lint Practice Exercises and Data with flake8
         run: |
@@ -73,8 +94,3 @@ jobs:
           flake8 ./python/exercises/practice --count --select=E9,F63,F7,F82 --show-source --statistics
           # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
           flake8 ./python/exercises/practice --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-
-      - name: Check Exercise Examples against Tests Using Test Runner
-        run: |
-          cd python
-          ../bin/test_exercises.py --runner test-runner
