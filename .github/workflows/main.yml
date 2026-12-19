@@ -48,7 +48,7 @@ jobs:
           docker run --rm \
           --network none \
           --read-only \
-          --mount type=bind, src="$GITHUB_WORKSPACE/python",dst=/python, readonly \
+          --mount type=bind,src="$GITHUB_WORKSPACE/python",dst=/python,readonly \
           --mount type=tmpfs,dst=/tmp \
           --workdir /python \
           --entrypoint python3  \
