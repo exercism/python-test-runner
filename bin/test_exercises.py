@@ -17,7 +17,7 @@ from data import Config, ExerciseConfig, ExerciseInfo, ExerciseStatus
 # Allow high-performance tests to be skipped
 ALLOW_SKIP = ['alphametics', 'largest-series-product']
 
-TEST_RUNNER_DIR = Path('/opt/test-runner')
+TEST_RUNNER_DIR = Path('/workspace')
 
 RUNNERS = {}
 
