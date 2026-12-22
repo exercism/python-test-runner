@@ -180,5 +180,33 @@
       "test_code": "input_data = [15, 23, 33, 39]\nresult_data = [(\"Hello, World!\", param) for param in input_data]\n\nfor variant, (param, result) in enumerate(zip(input_data, result_data), start=1):\n    with self.subTest(f\"variation #{variant}\", param=param, result=result):\n        self.assertEqual(hello(param), result,\n                         msg=f'Expected: {result} but got something else instead.')",
       "task_id": 2
     }
+  ],
+  "lints": [
+    {
+      "message": "Unnecessary \"else\" after \"return\", remove the \"else\" and de-indent the code inside it",
+      "file": "example_partial_failure_with_subtests.py",
+      "start_line": 5,
+      "start_column": 5,
+      "end_line": 8,
+      "end_column": 40,
+      "rule": "R1705",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/refactor/no-else-return.html"
+    },
+    {
+      "message": "Unnecessary parens after 'return' keyword",
+      "file": "example_partial_failure_with_subtests.py",
+      "start_line": 6,
+      "start_column": 1,
+      "rule": "C0325",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/superfluous-parens.html"
+    },
+    {
+      "message": "Trailing newlines",
+      "file": "example_partial_failure_with_subtests.py",
+      "start_line": 9,
+      "start_column": 1,
+      "rule": "C0305",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/trailing-newlines.html"
+    }
   ]
 }

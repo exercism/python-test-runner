@@ -1,1 +1,2 @@
 pytest~=9.2.0
+exercism-linter==1.0.0

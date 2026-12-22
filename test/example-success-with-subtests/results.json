@@ -218,5 +218,17 @@
       "test_code": "input_data = [1, 2, 5, 10, 15, 23, 33, 39]\nresult_data = [(\"Hello, World!\", param) for param in input_data]\nnumber_of_variants = range(1, len(input_data) + 1)\n\nfor variant, param, result in zip(number_of_variants, input_data, result_data):\n    with self.subTest(f\"variation #{variant}\", param=param, result=result):\n        self.assertEqual(hello(param), result,\n                         msg=f'Expected: {result} but got something else instead.')",
       "task_id": 2
     }
+  ],
+  "lints": [
+    {
+      "message": "Assigning the same variable 'param' to itself",
+      "file": "example_success_with_subtests.py",
+      "start_line": 5,
+      "start_column": 5,
+      "end_line": 5,
+      "end_column": 10,
+      "rule": "W0127",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/self-assigning-variable.html"
+    }
   ]
 }

@@ -37,5 +37,17 @@
       "test_code": "self.assertEqual(other(), \"Hello, World!\")",
       "task_id": 0
     }
+  ],
+  "lints": [
+    {
+      "message": "Missing function or method docstring",
+      "file": "example_has_stdout.py",
+      "start_line": 8,
+      "start_column": 1,
+      "end_line": 8,
+      "end_column": 18,
+      "rule": "C0116",
+      "url": "https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/missing-function-docstring.html"
+    }
   ]
 }
