@@ -11,6 +11,7 @@ import shutil
 
 import pytest
 
+from .capture import StdoutCapture
 from .data import Slug, Directory, Hierarchy, Results, Test
 from .sort import TestOrder
 
@@ -26,6 +27,18 @@ class ResultsReporter:
     def pytest_configure(self, config):
         config.addinivalue_line("markers", "task(taskno): this marks the exercise task number.")
         self.config = config
+        self.stdout_capture = StdoutCapture(config)
+
+    @pytest.hookimpl(hookwrapper=True, trylast=True)
+    def pytest_runtest_call(self, item):
+        with self.stdout_capture.test(item):
+            yield
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_report_teststatus(self, report, config):
+        # Progress letters must not enter the next unittest subtest's stdout.
+        if getattr(report, "context", None) is not None:
+            return "", "", ""
 
     def pytest_collection_modifyitems(self, session, config, items):
         """
@@ -65,43 +78,13 @@ class ResultsReporter:
         if report.passed and report.when != "call":
             return
 
-        #Update tests that have already failed with capstdout and return.
+        if report.when == "call":
+            state.output = self.stdout_capture.output_for(report)
+
+        # A parent may already be marked as failed by one of its subtests.
+        # Its own output still needs recording, but keep the failure details.
         if not state.is_passing():
-
-            #Check if a report is a concept exercise subtest parent.
-            if report.capstdout:
-
-                #split up the captured stdout by subtest result.
-                captures = [item for item in report.capstdout.split('\nu')]
-                if captures[0].startswith('u'):
-                    captures[0] = captures[0][1:]
-
-                parsed_captures = []
-
-                # Insert spacers for subtests and stdout entries in correct position.
-                for item in captures:
-                    empties = len(item) - len(item.lstrip('u'))
-                    if empties > 0:
-                        for number in range(1, empties+1):
-                            parsed_captures.append(' ')
-                        parsed_captures.append(item.lstrip('u'))
-                    else: parsed_captures.append(item)
-
-                # Generate variation numbers for each subtest output section.
-                variants = (f'[variation #{number}]: {item}' for
-                            item, number in zip(parsed_captures, range(1, len(parsed_captures)+1)))
-
-                # Go through the variations and match them to self.tests.
-                # Insert matched variation output into test output field.
-                for item in variants:
-                    for name in self.tests:
-                        if item.split(":")[0] in name and report.nodeid.split("::")[2] in name:
-                            self.tests[name].output = item.split("]: ")[1]
-            else:
-                state.output = report.capstdout
             return
-
-
 
         # Handle details of test failure
         if report.failed:
