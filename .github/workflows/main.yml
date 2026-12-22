@@ -81,12 +81,12 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install -r requirements-generator.txt
+          pip install -r python/requirements-generator.txt
 
       - name: Generate Tests from Templates
         working-directory: python
         run: |
-          ../bin/generate_tests.py --verbose -p ../problem-specifications --check
+          bin/generate_tests.py --verbose -p ../problem-specifications --check
 
       - name: Lint Practice Exercises and Data with flake8
         run: |
