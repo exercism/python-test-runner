@@ -35,7 +35,7 @@ This will build the Docker image and run the test runner for the given exercise.
 You will need both Docker and a local clone of the track's content repo.
 
 
-## Captured stdout
+## Captured `stdout`
 
 `runner/capture.py` associates unittest prints with the test or subtest that
 produced them.
@@ -51,5 +51,29 @@ It uses the pytest capture plugin already enabled in the Dockerfile and requires
 The `stdout` examples are ordinary Python files in `test/stdout-examples/` - `test/test_stdout.py` runs them in isolated temporary solutions without golden test files.
 
 
+## Syntax Errors in Student Solutions
+
+A collection-time syntax error in a declared solution file gets a short explanation, its submission-relative filename, and Python's own source excerpt and caret.
+The runner identifies solution files from `files.solution` in `.meta/config.json`, falling back to the exercise slug's Python filename.
+Syntax errors in test files or other undeclared files keep the existing error-reporting path, as do errors raised while tests execute.
+This formats the existing Python exception after collection fails and adds no preflight parsing or third-party dependency.
+The file-based examples and assertions are in `test/syntax-examples/` and `test/test_syntax_errors.py`.
+
+The [syntax-error golden][syntax-error-golden] provides a complete example of the `results.json` response:
+
+```json
+{
+  "version": 3,
+  "status": "error",
+  "message": "Python couldn't read your solution, so the tests haven't run yet.\n\n  File \"example_syntax_error.py\", line 3\n    def hello();\n               ^\nSyntaxError: expected ':'",
+  "tests": []
+}
+```
+
+`status` is `error` because Python could not load the solution to collect its tests.
+`message` remains a string, with line breaks encoded as `\n` in JSON.
+`tests` is empty because collection stopped before any tests ran.
+
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.org
+[syntax-error-golden]: test/example-syntax-error/results.json
