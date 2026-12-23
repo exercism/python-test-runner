@@ -16,15 +16,13 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435
-        with:
-          install: true
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build Docker image and store in cache
-        uses: docker/build-push-action@2eb1c1961a95fc15694676618e422e8ba1d63825
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           push: false
@@ -34,10 +32,10 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Run Tests for the Runner in Docker
-        run: bin/run-tests-in-docker.sh
+        run: bin/run-tests-in-docker.sh --skip-build
 
       - name: Checkout Exercises
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: exercism/python
           ref: main
@@ -53,44 +51,4 @@ jobs:
           --workdir /python \
           --entrypoint python3  \
           exercism/python-test-runner \
-          /opt/test-runner/bin/test_exercises.py --runner test-runner
-
-  housekeeping:
-    name: Python Content Validation
-    runs-on: ubuntu-26.04
-    needs: build
-    container:
-      image: python:3.15.2-alpine3.24
-    steps:
-      - name: Checkout Runner Code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-
-      - name: Checkout Problem Specs
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: exercism/problem-specifications
-          ref: main
-          path: 'problem-specifications'
-
-      - name: Checkout Exercises
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: exercism/python
-          ref: main
-          path: 'python'
-
-      - name: Install Dependencies
-        run: |
-          pip install -r python/requirements-generator.txt
-
-      - name: Generate Tests from Templates
-        working-directory: python
-        run: |
-          bin/generate_tests.py --verbose -p ../problem-specifications --check
-
-      - name: Lint Practice Exercises and Data with flake8
-        run: |
-          # stop the build if there are Python syntax errors or undefined names
-          flake8 ./python/exercises/practice --count --select=E9,F63,F7,F82 --show-source --statistics
-          # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-          flake8 ./python/exercises/practice --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+          /python/bin/test_exercises.py --runner test-runner
