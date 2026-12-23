@@ -18,11 +18,13 @@ from .sort import TestOrder
 
 
 class ResultsReporter:
-    def __init__(self):
+    def __init__(self, solution_dir=None, solution_files=()):
         self.results = Results()
         self.tests = {}
         self.last_err = None
         self.config = None
+        self.solution_dir = solution_dir
+        self.solution_files = solution_files
 
     def pytest_configure(self, config):
         config.addinivalue_line("markers", "task(taskno): this marks the exercise task number.")
@@ -160,9 +162,18 @@ class ResultsReporter:
         """
         if report.outcome == "failed":
             excinfo = call.excinfo
+            if report.when == "collect" and self.solution_dir is not None:
+                from .errors import format_solution_syntax_error
+
+                message = format_solution_syntax_error(
+                    excinfo.value, self.solution_dir, self.solution_files
+                )
+                if message is not None:
+                    self.last_err = message
+                    return
             err = excinfo.getrepr(style="no", abspath=False)
 
-            # trim off full traceback for first two exercises to be friendlier and clearer
+            # Trim off full traceback for first two exercises to be friendlier and clearer.
             if ('lasagna' in node.name or 'hello_world' in node.name) and 'ImportError' in str(err.chain[0]):
                 trace = err.chain[-2][0]
             else:
@@ -208,10 +219,12 @@ def run(slug: Slug, indir: Directory, outdir: Directory, args: List[str]) -> Non
     Run the tests for the given exercise and produce a results.json.
     """
     test_files = []
+    solution_files = [slug.replace("-", "_") + ".py"]
     config_file = indir.joinpath(".meta").joinpath("config.json")
 
     if config_file.is_file():
         config_data = json.loads(config_file.read_text())
+        solution_files = config_data.get("files", {}).get("solution") or solution_files
         for filename in config_data.get('files', {}).get('test', []):
             test_files.append(indir.joinpath(filename))
 
@@ -221,7 +234,7 @@ def run(slug: Slug, indir: Directory, outdir: Directory, args: List[str]) -> Non
     out_file = outdir.joinpath("results.json")
 
     # run the tests and report
-    reporter = ResultsReporter()
+    reporter = ResultsReporter(indir, solution_files)
     pytest.main(_sanitize_args(args or []) + [str(tf) for tf in test_files], plugins=[reporter])
 
     # dump the report
