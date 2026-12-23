@@ -3,7 +3,7 @@
 # Synopsis:
 # Test the test runner Docker image by running it against a predefined set of 
 # solutions with an expected output.
-# The test runner Docker image is built automatically.
+# The test runner Docker image is built automatically unless --skip-build is used.
 
 # Output:
 # Outputs the diff of the expected test results against the actual test results
@@ -11,12 +11,20 @@
 
 # Example:
 # ./bin/run-tests-in-docker.sh
+# ./bin/run-tests-in-docker.sh --skip-build
 
 # Stop executing when a command returns a non-zero return code
 set -e
 
-# Build the Docker image
-docker build --rm -t exercism/python-test-runner .
+# CI supplies an image built in an earlier step.
+case "$*" in
+    "") docker build --rm -t exercism/python-test-runner . ;;
+    --skip-build) ;;
+    *)
+        echo "Usage: $0 [--skip-build]" >&2
+        exit 2
+        ;;
+esac
 
 # Run the Docker image using the settings mimicking the production environment
 docker run \
