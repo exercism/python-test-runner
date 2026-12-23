@@ -15,6 +15,21 @@ All files created during the test run itself are discarded.
 When you've made modifications to the code that will result in a new "golden" state, you'll need to generate and commit a new `test/<test-name>/results.json` file.
 
 
+## Track Integration Tests
+
+Runner CI also checks the track's example and exemplar solutions using the newly built runner image.
+It checks out `main` from the [Python content repo][python-content] and runs that repo's `bin/test_exercises.py`, which imports `bin/data.py`.
+These shared scripts live in the content repo; changes there can affect runner CI without a runner change.
+
+The integration command runs `python3 /python/bin/test_exercises.py --runner test-runner` with the content checkout mounted read-only at `/python` and the working directory set to `/python`.
+The script uses writable `/tmp` space, calls `/opt/test-runner/bin/run.sh`, and checks the resulting `results.json` status.
+Keep this command and these paths compatible when changing either repo.
+Changes to the scripts' dependencies must also work with the packages available in the runner image; CI does not install additional packages for this step.
+Validate shared-script changes with the runner image before merging, and coordinate any breaking changes across both repos.
+
+Template generation and content linting belong to the content repo's CI.
+
+
 ## Generating `results.json` for an Exercism Exercise
 
 To run the tests of an arbitrary exercise, do the following:
@@ -40,7 +55,7 @@ You will need both Docker and a local clone of the track's content repo.
 `runner/capture.py` associates unittest prints with the test or subtest that
 produced them.
 It drains pytest's capture buffer at `subTest` boundaries - `print()`s outside those boundaries belong to the parent test.
-Nested subtests keep separate output, and the existing 500-character limit applies to each reported test independently.  
+Nested subtests keep separate output, and the existing 500-character limit applies to each reported test independently.
 Pytest-native subtests retain their own capture mechanism.
 
 The adapter is installed for the pytest session and restores `unittest.TestCase.subTest`
@@ -77,3 +92,4 @@ The [syntax-error golden][syntax-error-golden] provides a complete example of th
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.org
 [syntax-error-golden]: test/example-syntax-error/results.json
+[python-content]: https://github.com/exercism/python
