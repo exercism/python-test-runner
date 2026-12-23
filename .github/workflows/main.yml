@@ -53,7 +53,7 @@ jobs:
           --workdir /python \
           --entrypoint python3  \
           exercism/python-test-runner \
-          /opt/test-runner/bin/test_exercises.py --runner test-runner
+          /python/bin/test_exercises.py --runner test-runner
 
   housekeeping:
     name: Python Content Validation
