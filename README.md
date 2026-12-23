@@ -89,6 +89,24 @@ The [syntax-error golden][syntax-error-golden] provides a complete example of th
 `message` remains a string, with line breaks encoded as `\n` in JSON.
 `tests` is empty because collection stopped before any tests ran.
 
+
+## Interactive Input in Student Solutions
+
+When pytest blocks an interactive read in a solution file (_a student uses `input()`_), the runner replaces the [`stdin-capture error`][capture-error] with this explanation:
+
+```text
+Your code tried to read interactive input, but Exercism's online tests can't provide that functionality.
+The online tests pass values to your functions as arguments.
+Use those arguments and return the result instead.
+```
+
+A read during import appears in the top-level `message` with `status: "error"`.
+A read during a test or subtest appears in that test's `message`, preserving its existing status and captured output.
+This recognizes pytest's blocked read rather than matching exception text or replacing `input()`.
+Caught exceptions, supplied input, unrelated errors, and reads originating only in exercise tests keep their existing behavior.
+File-based regressions are in `test/input-examples/` and `test/test_input_errors.py`.
+
+[capture-error]: https://docs.pytest.org/en/stable/how-to/capture-stdout-stderr.html#default-stdout-stderr-stdin-capturing-behaviour
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.org
 [syntax-error-golden]: test/example-syntax-error/results.json

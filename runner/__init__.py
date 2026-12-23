@@ -1,20 +1,20 @@
 """
 Test Runner for Python.
 """
+
+import json
 import os
+import pytest
 import re
+import shutil
+from pathlib import Path
 from textwrap import dedent
 from typing import List
-from pathlib import Path
-import json
-import shutil
-
-import pytest
 
 from .capture import StdoutCapture
 from .data import Slug, Directory, Hierarchy, Results, Test
+from .errors import format_solution_input_error, format_solution_syntax_error
 from .sort import TestOrder
-
 
 
 class ResultsReporter:
@@ -60,6 +60,15 @@ class ResultsReporter:
 
         items.sort(key=_sort_by_lineno)
 
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_runtest_makereport(self, item, call):
+        outcome = yield
+        report = outcome.get_result()
+        if report.failed and call.excinfo is not None and self.solution_dir is not None:
+            report._input_error_message = format_solution_input_error(
+                call.excinfo.value, self.solution_dir, self.solution_files
+            )
+
     def pytest_runtest_logreport(self, report):
         """
         Process a test setup / call / teardown report.
@@ -92,8 +101,8 @@ class ResultsReporter:
         if report.failed:
 
             # traceback that caused the issued, if any
-            message = None
-            if report.longrepr:
+            message = getattr(report, "_input_error_message", None)
+            if message is None and report.longrepr:
                 trace = report.longrepr.reprtraceback
                 crash = report.longrepr.reprcrash
                 message = self._make_message(trace, crash)
@@ -163,11 +172,13 @@ class ResultsReporter:
         if report.outcome == "failed":
             excinfo = call.excinfo
             if report.when == "collect" and self.solution_dir is not None:
-                from .errors import format_solution_syntax_error
-
-                message = format_solution_syntax_error(
+                message = format_solution_input_error(
                     excinfo.value, self.solution_dir, self.solution_files
                 )
+                if message is None:
+                    message = format_solution_syntax_error(
+                        excinfo.value, self.solution_dir, self.solution_files
+                    )
                 if message is not None:
                     self.last_err = message
                     return
