@@ -1,5 +1,10 @@
 {
-  "version": 3,
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "status": "error",
   "message": "ImportError: \n\nMISSING CONSTANT --> \nWe can not find or import the constant 'EXPECTED_BAKE_TIME' in your 'lasagna.py' file.\nDid you misname or forget to define it?",
   "tests": []

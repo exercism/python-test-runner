@@ -111,7 +111,9 @@ class Results:
     Overall results of a test run.
     """
 
-    version: int = 3
+    features: dict[str, list[str]] = field(
+        default_factory=lambda:  { "tests": ["results_per_test", "task_ids"] }
+    )
     status: Status = Status.PASS
     message: Message = None
     tests: List[Test] = field(default_factory=list)

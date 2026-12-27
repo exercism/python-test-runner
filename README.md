@@ -78,7 +78,7 @@ The [syntax-error golden][syntax-error-golden] provides a complete example of th
 
 ```json
 {
-  "version": 3,
+  "features": { "tests": ["results_per_test", "task_ids"] },
   "status": "error",
   "message": "Python couldn't read your solution, so the tests haven't run yet.\n\n  File \"example_syntax_error.py\", line 3\n    def hello();\n               ^\nSyntaxError: expected ':'",
   "tests": []
