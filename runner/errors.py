@@ -1,5 +1,8 @@
-"""Student-facing diagnostics for errors in declared solution files."""
+"""Student-facing diagnostics and failure messages for test results."""
+import os
+import re
 from pathlib import Path
+from textwrap import dedent
 
 
 def format_solution_syntax_error(exception, solution_dir, solution_files):
@@ -79,3 +82,29 @@ def format_solution_input_error(exception, solution_dir, solution_files):
             "Use those arguments and return the result instead."
         )
     return None
+
+
+def format_exception_message(excinfo, node_name):
+    """Select and format the traceback for an exception reported by pytest."""
+    err = excinfo.getrepr(style="no", abspath=False)
+
+    # Trim off full traceback for first two exercises to be friendlier and clearer.
+    if ('lasagna' in node_name or 'hello_world' in node_name) and 'ImportError' in str(err.chain[0]):
+        trace = err.chain[-2][0]
+    else:
+        trace = err.chain[-1][0]
+
+    crash = err.chain[0][1]
+    return format_traceback_message(trace, crash)
+
+
+def format_traceback_message(trace, crash=None):
+    """Remove pytest formatting and runner paths from a traceback message."""
+    # stringify the traceback, strip pytest-specific formatting
+    message = dedent(re.sub("^E |_pytest.nodes.Collector.CollectError: ", "  ", str(trace), flags=re.M))
+
+    # if a path exists that's relative to the runner we can strip it out
+    if crash:
+        common = os.path.commonpath([Path.cwd(), Path(crash.path)])
+        message = message.replace(common, ".")
+    return message
