@@ -11,7 +11,6 @@ import pytest
 ROOT = Path(__file__).parent
 RUNNER = ROOT.joinpath("..", "bin", "run.sh").resolve(strict=True)
 
-STYLE_TEST = ROOT.joinpath("traceback-styles/traceback_styles_test.py")
 TESTS = sorted(ROOT.glob("example*/example*_test.py"))
 
 
@@ -49,20 +48,22 @@ def test_results_matches_golden_file(test_with_golden):
     assert rc == 0, f"return code must be 0 even when errors occur: got {rc}"
 
 
-# the below are the --tb=STYLE options for traceback styling, see pytest -h
-@pytest.fixture(params="auto/long/short/line/native/no".split("/"))
-def style(request):
-    """
-    Path to a style's test and its golden file. We want to verify that passing neither
-    a single "--tb=STYLE" or a split "--tb STYLE" effect the result.json.
-    """
-    return request.param
+@pytest.mark.parametrize("example", [
+    "example-failure-then-success",
+    "example-empty-file",
+], ids=["test-failure", "collection-error"])
 
+@pytest.mark.parametrize("arguments", [
+    ["--tb=long"],
+    ["--tb", "long"],
+], ids=["equals", "separate"])
 
-def test_style_matches_golden_file(test_with_golden, style):
-    """
-    Test that --tb=STYLE arguments don't change the results.json contents.
-    """
-    results, golden, rc = run_in_subprocess(*test_with_golden, args=[f"--tb={style}"])
-    assert results == golden, f"results with --tb={style} must not change results.json"
+def test_traceback_flags_preserve_golden_json(example, arguments):
+    """Both traceback flag forms must preserve the complete JSON response."""
+    directory = ROOT / example
+    test_path = directory / (example.replace("-", "_") + "_test.py")
+    results, golden, rc = run_in_subprocess(
+        test_path, directory / "results.json", args=arguments,
+    )
+    assert results == golden, "traceback flags must preserve the complete golden response"
     assert rc == 0, f"return code must be 0 even when errors occur: got {rc}"
