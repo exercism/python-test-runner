@@ -22,13 +22,12 @@ class SourceExtractor(NodeVisitor):
         """
         Handles class definitions.
         """
-        bases = {f"{base.value.id}.{base.attr}" for base in node.bases}
-
-        if "unittest.TestCase" in bases:
-            self._hierarchy.append(Hierarchy(node.name))
-
-        self.generic_visit(node)
-        self._hierarchy.pop()
+        # Source keys follow lexical class names, not their runtime inheritance.
+        self._hierarchy.append(Hierarchy(node.name))
+        try:
+            self.generic_visit(node)
+        finally:
+            self._hierarchy.pop()
 
     @overload
     def _visit_definition(self, node: FunctionDef) -> None:

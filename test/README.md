@@ -32,10 +32,20 @@ Parent/child classification also remains independent of label text when formatti
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.
 `test_test_code.py` compares the runner's extracted text with that golden.
-`runner/source.py` owns extraction and its cache; `runner/sort.py` orders pytest items using their collected metadata.
-The runner's dataclasses, including source ranges and capture frames, live in `runner/data.py`.
-These regressions cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
+
+`runner/source.py` owns extraction and its cache.
+`runner/sort.py` orders pytest items using their collected metadata.
+The runner's `dataclasses`, including source ranges and capture frames, live in `runner/data.py`.
+
+These regression tests cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
 The text goldens require the complete method body without including the following method.
+Class-shape examples also cover TestCase aliases, module aliases, helper classes, and indirect bases.
+`example-source-class-aliases` verifies full-response reporting for aliased unittest classes alongside non-test helpers with matching method names.
+The extractor tracks lexical class scope without resolving base classes; this does not add inherited-method, parameterized-ID, or doctest source support.
+
+The lexical source index is an interim strategy, not a general resolver for pytest node IDs.
+Before supporting inherited methods, wrapped/decorated callables, parameterized IDs, generated tests, or doctests, review the extraction strategy using collected-item/source metadata and test-style-specific handling.
+Do not assume those runtime test identities map directly to AST definition paths.
 
 ## Collection order
 

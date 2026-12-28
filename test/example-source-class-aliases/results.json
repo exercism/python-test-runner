@@ -1,0 +1,23 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "DirectAlias > direct import alias",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"direct\"), \"direct\")",
+      "task_id": 0
+    },
+    {
+      "name": "ModuleAlias > module import alias",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"module\"), \"module\")",
+      "task_id": 0
+    }
+  ]
+}
