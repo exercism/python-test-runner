@@ -12,7 +12,7 @@ from .errors import (
     format_solution_syntax_error,
     format_traceback_message,
 )
-from .sort import TestOrder
+from .sort import TestOrder, sort_by_source
 
 
 class ResultsReporter:
@@ -40,23 +40,18 @@ class ResultsReporter:
         if getattr(report, "context", None) is not None:
             return "", "", ""
 
-    def pytest_collection_modifyitems(self, session, config, items):
-        """
-        Sorts the tests in definition order & extracts task_id
-        """
-        for item in items:
-            test_id = Hierarchy(item.nodeid)
-            name = '.'.join(test_id.split("::")[1:])
+    @pytest.hookimpl(trylast=True)
+    def pytest_collection_modifyitems(self, items):
+        """Register task metadata and order tests by file and definition."""
+        self._register_tasks(items)
+        sort_by_source(items)
 
+    def _register_tasks(self, items):
+        """Retain the task markers used when reporting exercise results."""
+        for item in items:
+            name = '.'.join(item.nodeid.split("::")[1:])
             for mark in item.iter_markers(name='task'):
                 self.tests[name] = Test(name=name, task_id=mark.kwargs['taskno'])
-
-        def _sort_by_lineno(item):
-            test_id = Hierarchy(item.nodeid)
-            source = Path(item.fspath)
-            return TestOrder.lineno(test_id, source)
-
-        items.sort(key=_sort_by_lineno)
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(self, item, call):

@@ -1,0 +1,35 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "FirstFile > z first definition",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"first\"), \"first\")",
+      "task_id": 0
+    },
+    {
+      "name": "FirstFile > a second definition",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"second\"), \"second\")",
+      "task_id": 0
+    },
+    {
+      "name": "SecondFile > z third definition",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"third\"), \"third\")",
+      "task_id": 0
+    },
+    {
+      "name": "SecondFile > a fourth definition",
+      "status": "pass",
+      "test_code": "self.assertEqual(echo(\"fourth\"), \"fourth\")",
+      "task_id": 0
+    }
+  ]
+}

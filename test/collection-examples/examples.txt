@@ -1,0 +1,4 @@
+A text doctest collected without a Python test function.
+
+>>> 2 + 2
+4

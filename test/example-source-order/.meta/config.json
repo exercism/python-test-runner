@@ -1,0 +1,11 @@
+{
+  "files": {
+    "solution": [
+      "example_source_order.py"
+    ],
+    "test": [
+      "example_z_first_test.py",
+      "example_a_second_test.py"
+    ]
+  }
+}
