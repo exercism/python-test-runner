@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from .capture import StdoutCapture
-from .data import Hierarchy, Results, Test
+from .data import Hierarchy, Results, Subtest, Test
 from .errors import (
     format_exception_message,
     format_solution_input_error,
@@ -19,6 +19,7 @@ class ResultsReporter:
     def __init__(self, solution_dir=None, solution_files=()):
         self.results = Results()
         self.tests = {}
+        self._subtest_counts = {}
         self.last_err = None
         self.config = None
         self.solution_dir = solution_dir
@@ -51,7 +52,7 @@ class ResultsReporter:
         for item in items:
             name = '.'.join(item.nodeid.split("::")[1:])
             for mark in item.iter_markers(name='task'):
-                self.tests[name] = Test(name=name, task_id=mark.kwargs['taskno'])
+                self.tests[item.nodeid] = Test(name=name, task_id=mark.kwargs['taskno'])
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(self, item, call):
@@ -63,72 +64,69 @@ class ResultsReporter:
             )
 
     def pytest_runtest_logreport(self, report):
-        """
-        Process a test setup / call / teardown report.
-        """
+        """Record one outcome and update its parent when it is a subtest."""
+        state, parent = self._result_for(report)
 
-        name = ".".join(report.nodeid.split("::")[1:])
-        if report.head_line:
-            name = report.head_line.split(" (")[0]
-
-
-        #Add variation name to test output.
-        if name not in self.tests:
-            self.tests[name] = Test(name)
-
-        state = self.tests[name]
-
-        # ignore successful setup and teardown stages
+        # Ignore successful setup and teardown stages.
         if report.passed and report.when != "call":
             return
 
         if report.when == "call":
             state.output = self.stdout_capture.output_for(report)
 
-        # A parent may already be marked as failed by one of its subtests.
-        # Its own output still needs recording, but keep the failure details.
+        # Keep earlier failures while still recording the parent's own output.
         if not state.is_passing():
             return
 
-        # Handle details of test failure
         if report.failed:
-
-            # traceback that caused the issued, if any
-            message = getattr(report, "_input_error_message", None)
-            if message is None and report.longrepr:
-                trace = report.longrepr.reprtraceback
-                crash = report.longrepr.reprcrash
-                message = format_traceback_message(trace, crash)
-
-            # test failed due to a setup / teardown error
-            if report.when != "call":
-                state.error(message)
-            else:
-                state.fail(message)
+            self._record_failure(state, report)
 
         test_id = Hierarchy(report.nodeid)
         source = Path(self.config.rootdir) / report.fspath
         state.test_code = TestOrder.function_source(test_id, source)
 
+        if parent is not None:
+            self._update_parent(parent, state)
 
-        # Looks up test_ids from parent when the test is a subtest.
-        if state.task_id == 0 and 'variation' in state.name:
-            parent_test_name = state.name.split(' ')[0]
-            parent_task_id = self.tests[parent_test_name].task_id
-            state.task_id = parent_task_id
+    def _result_for(self, report):
+        """Use the parent node ID and a runtime sequence, independently of labels."""
+        if report.nodeid not in self.tests:
+            name = ".".join(report.nodeid.split("::")[1:])
+            self.tests[report.nodeid] = Test(name=name)
+        parent = self.tests[report.nodeid]
 
+        context = getattr(report, "context", None)
+        if context is None:
+            return parent, None
 
-            # Changes status of parent to fail if any of the subtests fail.
-            if state.is_passing():
-                self.tests[parent_test_name].status = state.status
+        sequence = self._subtest_counts.get(report.nodeid, 0) + 1
+        self._subtest_counts[report.nodeid] = sequence
+        name = parent.name
+        if context.msg is not None:
+            name += f" [{context.msg}]"
+        child = Subtest(name=name, task_id=parent.task_id)
+        self.tests[(report.nodeid, sequence)] = child
+        return child, parent
 
-                self.tests[parent_test_name].test_code = state.test_code
+    def _record_failure(self, state, report):
+        """Distinguish a failing test body from setup or teardown errors."""
+        message = getattr(report, "_input_error_message", None)
+        if message is None and report.longrepr:
+            message = format_traceback_message(
+                report.longrepr.reprtraceback, report.longrepr.reprcrash
+            )
+        if report.when == "call":
+            state.fail(message)
+        else:
+            state.error(message)
 
-            else:
-                self.tests[parent_test_name].fail(
-                    message="One or more variations of this test failed. Details can be found under each [variant#]."
-                )
-                self.tests[parent_test_name].test_code = state.test_code
+    def _update_parent(self, parent, child):
+        """Retain a failed parent even when later subtests pass."""
+        parent.test_code = child.test_code
+        if not child.is_passing():
+            parent.fail(
+                message="One or more variations of this test failed. Details can be found under each [variant#]."
+            )
 
     def pytest_sessionfinish(self, session, exitstatus):
         """

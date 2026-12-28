@@ -106,6 +106,11 @@ class Test:
 
 
 @dataclass
+class Subtest(Test):
+    """A runtime child result with the same JSON fields as an ordinary test."""
+
+
+@dataclass
 class Results:
     """
     Overall results of a test run.
@@ -169,9 +174,9 @@ class Results:
         results = asdict(self, dict_factory=self._factory)
         concept_exercise = False
 
-        for item in results["tests"]:
+        for test, item in zip(self.tests, results["tests"]):
 
-            if "[variation" not in item["name"] and item["task_id"] > 0:
+            if not isinstance(test, Subtest) and item["task_id"] > 0:
                 item["name"] = sub(trim_name, '\\1 > ', item["name"]).replace('_', ' ') + "~"
                 concept_exercise = True
             else:
