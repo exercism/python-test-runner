@@ -1,0 +1,57 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "ExampleOutputBoundaries > quotes backslashes and newlines",
+      "status": "pass",
+      "test_code": "emit('a \"quoted\" value \\\\ path\\nsecond line')\nself.assertTrue(True)",
+      "task_id": 0,
+      "output": "a \"quoted\" value \\ path\nsecond line"
+    },
+    {
+      "name": "ExampleOutputBoundaries > empty output",
+      "status": "pass",
+      "test_code": "emit(\"\")\nself.assertTrue(True)",
+      "task_id": 0
+    },
+    {
+      "name": "ExampleOutputBoundaries > spaces only",
+      "status": "pass",
+      "test_code": "emit(\"  \")\nself.assertTrue(True)",
+      "task_id": 0
+    },
+    {
+      "name": "ExampleOutputBoundaries > newlines and tabs only",
+      "status": "pass",
+      "test_code": "emit(\"\\n\\t\")\nself.assertTrue(True)",
+      "task_id": 0
+    },
+    {
+      "name": "ExampleOutputBoundaries > 499 characters",
+      "status": "pass",
+      "test_code": "emit(\"x\" * 499)\nself.assertTrue(True)",
+      "task_id": 0,
+      "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "name": "ExampleOutputBoundaries > 500 characters",
+      "status": "pass",
+      "test_code": "emit(\"x\" * 500)\nself.assertTrue(True)",
+      "task_id": 0,
+      "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "name": "ExampleOutputBoundaries > 501 characters",
+      "status": "pass",
+      "test_code": "emit(\"x\" * 501)\nself.assertTrue(True)",
+      "task_id": 0,
+      "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [Output was truncated. Please limit to 500 chars]"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "fail",
+  "tests": [
+    {
+      "name": "ExampleFailureThenSuccess > failure",
+      "status": "fail",
+      "message": "AssertionError: 1 != 2",
+      "test_code": "self.assertEqual(answer(), 2)",
+      "task_id": 0
+    },
+    {
+      "name": "ExampleFailureThenSuccess > later success",
+      "status": "pass",
+      "test_code": "self.assertEqual(answer(), 1)",
+      "task_id": 0
+    }
+  ]
+}

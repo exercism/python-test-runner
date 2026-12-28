@@ -1,0 +1,11 @@
+{
+  "files": {
+    "solution": [
+      "example_wrapped_syntax_cause.py",
+      "broken.py"
+    ],
+    "test": [
+      "example_wrapped_syntax_cause_test.py"
+    ]
+  }
+}

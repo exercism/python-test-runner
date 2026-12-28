@@ -1,0 +1,11 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "error",
+  "message": "Python couldn't read your solution, so the tests haven't run yet.\n\n  File \"broken.py\", line 1\n    def hello()\n               ^\nSyntaxError: expected ':'",
+  "tests": []
+}
