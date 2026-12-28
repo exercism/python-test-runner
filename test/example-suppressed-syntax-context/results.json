@@ -1,0 +1,11 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "error",
+  "message": "RuntimeError: independent collection error",
+  "tests": []
+}

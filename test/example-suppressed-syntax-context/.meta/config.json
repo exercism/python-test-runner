@@ -1,0 +1,11 @@
+{
+  "files": {
+    "solution": [
+      "example_suppressed_syntax_context.py",
+      "broken.py"
+    ],
+    "test": [
+      "example_suppressed_syntax_context_test.py"
+    ]
+  }
+}

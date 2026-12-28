@@ -1,0 +1,6 @@
+for value in (1, 2):
+    with self.subTest(value=value):
+        self.assertEqual(
+            value + 1,
+            1 + value,
+        )
