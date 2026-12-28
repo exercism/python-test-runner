@@ -12,7 +12,8 @@ from .errors import (
     format_solution_syntax_error,
     format_traceback_message,
 )
-from .sort import TestOrder, sort_by_source
+from .sort import sort_by_source
+from .source import SourceExtractor
 
 
 class ResultsReporter:
@@ -83,7 +84,7 @@ class ResultsReporter:
 
         test_id = Hierarchy(report.nodeid)
         source = Path(self.config.rootdir) / report.fspath
-        state.test_code = TestOrder.function_source(test_id, source)
+        state.test_code = SourceExtractor.function_source(test_id, source)
 
         if parent is not None:
             self._update_parent(parent, state)

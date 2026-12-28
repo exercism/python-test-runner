@@ -32,6 +32,8 @@ Parent/child classification also remains independent of label text when formatti
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.
 `test_test_code.py` compares the runner's extracted text with that golden.
+`runner/source.py` owns extraction and its cache; `runner/sort.py` orders pytest items using their collected metadata.
+The runner's dataclasses, including source ranges and capture frames, live in `runner/data.py`.
 These regressions cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
 The text goldens require the complete method body without including the following method.
 
