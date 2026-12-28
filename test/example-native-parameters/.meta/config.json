@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "space_age.py"
+    ],
+    "test": [
+      "example_native_parameters_test.py"
+    ]
+  }
+}

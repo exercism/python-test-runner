@@ -1,0 +1,89 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "fail",
+  "tests": [
+    {
+      "name": "test age[earth]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "earth: 31.69"
+    },
+    {
+      "name": "test age[mercury]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "mercury: 280.88"
+    },
+    {
+      "name": "test age[venus]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "venus: 9.78"
+    },
+    {
+      "name": "test age[mars]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "mars: 35.88"
+    },
+    {
+      "name": "test age[jupiter]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "jupiter: 2.41"
+    },
+    {
+      "name": "test age[saturn]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "saturn: 2.15"
+    },
+    {
+      "name": "test age[uranus]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "uranus: 0.46"
+    },
+    {
+      "name": "test age[neptune]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"{planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "neptune: 0.35"
+    },
+    {
+      "name": "test independent outcomes[earth-pass]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"controlled {planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "controlled earth: 31.69"
+    },
+    {
+      "name": "test independent outcomes[mercury-deliberate-failure]",
+      "status": "fail",
+      "message": "assert 280.88 == -1.0",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"controlled {planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "controlled mercury: 280.88"
+    },
+    {
+      "name": "test independent outcomes[venus-pass]",
+      "status": "pass",
+      "test_code": "actual = getattr(SpaceAge(seconds), f\"on_{planet}\")()\nprint(f\"controlled {planet}: {actual}\")\nassert actual == expected",
+      "task_id": 0,
+      "output": "controlled venus: 9.78"
+    }
+  ]
+}
