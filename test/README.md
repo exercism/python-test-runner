@@ -26,6 +26,17 @@ Each Python example in `source-examples/` has a matching `.txt` file containing 
 These regressions cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
 The text goldens require the complete method body without including the following method.
 
+## Collection order
+
+The runner keeps collected test files in their supplied order, then uses pytest's source locations to order tests within each file.
+Parameterized cases sharing a location retain their collected order.
+Items without a source line follow located items in their file and retain their collected order.
+The `example-source-order` golden checks unittest definition order and the test-file sequence declared in `.meta/config.json`.
+Its file and method names deliberately disagree with the intended order.
+`test_collection.py` separately checks native pytest and doctest collection using the ordinary files in `collection-examples/`.
+Those collection-only checks do not establish complete result-reporting support for those styles.
+Existing concept-exercise JSON presentation remains governed by task IDs and names.
+
 ## Focused helper checks
 
 A few contracts are clearer without a full runner submission:

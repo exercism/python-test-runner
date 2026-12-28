@@ -15,21 +15,7 @@
       "output": "User output is captured!"
     },
     {
-      "name": "ExampleSecond > hello",
-      "status": "pass",
-      "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
-      "task_id": 0,
-      "output": "User output is captured!"
-    },
-    {
       "name": "ExampleFirst > abc",
-      "status": "pass",
-      "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
-      "task_id": 0,
-      "output": "User output is captured!"
-    },
-    {
-      "name": "ExampleSecond > abc",
       "status": "pass",
       "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
       "task_id": 0,
@@ -43,14 +29,28 @@
       "output": "User output is captured!"
     },
     {
-      "name": "ExampleSecondOther > dummy",
+      "name": "ExampleFirstOther > hello",
       "status": "pass",
       "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
       "task_id": 0,
       "output": "User output is captured!"
     },
     {
-      "name": "ExampleFirstOther > hello",
+      "name": "ExampleSecond > hello",
+      "status": "pass",
+      "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
+      "task_id": 0,
+      "output": "User output is captured!"
+    },
+    {
+      "name": "ExampleSecond > abc",
+      "status": "pass",
+      "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
+      "task_id": 0,
+      "output": "User output is captured!"
+    },
+    {
+      "name": "ExampleSecondOther > dummy",
       "status": "pass",
       "test_code": "self.assertEqual(hello(), \"Hello, World!\")",
       "task_id": 0,
