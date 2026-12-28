@@ -9,7 +9,6 @@ from runner.sort import TestOrder as SourceOrder
 EXAMPLES = Path(__file__).with_name("source-examples")
 
 
-@pytest.mark.xfail(strict=True, reason="Known source-boundary bug: extraction truncates the body or includes the next method.")
 @pytest.mark.parametrize("source", sorted(EXAMPLES.glob("*.py")), ids=lambda path: path.stem)
 def test_reported_code_matches_source_golden(source):
     test_id = Hierarchy(f"{source}::SourceTest::test_source")

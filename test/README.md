@@ -23,9 +23,8 @@ The existing `example-*` exclusion in `pytest.ini` keeps them out of outer test 
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.
 `test_test_code.py` compares the runner's extracted text with that golden.
-The five confirmed source-boundary bugs are strict xfails until the separate runner fix is implemented.
-An unexpected pass fails CI, prompting removal of the marker with the fix.
-The text goldens describe the correct complete source, not the currently truncated output.
+These regressions cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
+The text goldens require the complete method body without including the following method.
 
 ## Focused helper checks
 

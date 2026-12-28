@@ -7,10 +7,6 @@ from ast import (
     FunctionDef,
     AsyncFunctionDef,
     parse,
-    For,
-    While,
-    With,
-    If
 )
 from pathlib import Path
 from typing import Dict, overload
@@ -53,13 +49,7 @@ class TestOrder(NodeVisitor):
 
     def _visit_definition(self, node):
         if node.name.startswith("test_"):
-            last_body = node.body[-1]
-
-            # We need to account for subtests here by including "With" nodes
-            while isinstance(last_body, (For, While, If, With)):
-                last_body = last_body.body[-1]
-
-            testinfo = TestInfo(node.lineno, last_body.lineno, 1)
+            testinfo = TestInfo(node.lineno, node.end_lineno, 1)
             self._cache[self.get_hierarchy(Hierarchy(node.name))] = testinfo
 
         self.generic_visit(node)
@@ -105,7 +95,7 @@ class TestOrder(NodeVisitor):
         text = source.read_text()
         testinfo = cls._cache[test_id]
 
-        lines = text.splitlines()[testinfo.lineno: testinfo.end_lineno + 1]
+        lines = text.splitlines()[testinfo.lineno: testinfo.end_lineno]
 
         if test_id not in cls._cache:
             tree = parse(text, source.name)
