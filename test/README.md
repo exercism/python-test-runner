@@ -65,7 +65,16 @@ Conversion validation compared 242 passing result rows with the copied unittest 
 Source text and native display names are reviewed in their own complete-response goldens.
 `example-native-meltdown-failure` reuses the Meltdown tests with a deliberately faulty copied solution: the first efficiency round fails, later rounds pass, each prints its call number, and the parent remains failed.
 `example-native-output-pass` protects stdout from an ordinary passing function and an all-passing native subtest group, including parent output before, between, and after children.
-Parameterization remains a separate follow-up; these examples are a representative first batch, not exhaustive native-pytest coverage.
+The parameterized and class-based scenarios below extend this first sample; coverage remains representative rather than exhaustive for every plugin or runtime-generated test.
+
+## Parameterized and class-based native tests
+
+`example-native-parameters` parameterizes Space Age's eight existing planet cases, preserving their exact-equality assertions and example implementation.
+A separate, explicitly labeled pass/fail/pass group deliberately uses one wrong expectation to check independent case IDs, outcomes, stdout, and source association.
+The cases from one test function share source; the two parameterized functions retain their distinct bodies.
+`example-native-classes` adapts all eight Game of Life cases into a native class, preserving every input matrix and expected result.
+The empty-matrix method is inherited from an uncollected base class; the zero-neighbor method receives its original matrix from a class-defined fixture.
+Content originals are unchanged, and exercise modernization remains separate.
 
 ## Collection order
 

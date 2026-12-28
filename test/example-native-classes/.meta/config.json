@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "game_of_life.py"
+    ],
+    "test": [
+      "example_native_classes_test.py"
+    ]
+  }
+}

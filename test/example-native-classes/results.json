@@ -1,0 +1,59 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "TestGameOfLife.test empty matrix",
+      "status": "pass",
+      "test_code": "assert tick([]) == []",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test live cells with zero live neighbors die",
+      "status": "pass",
+      "test_code": "assert tick(lonely_cell) == [[0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test live cells with only one live neighbor die",
+      "status": "pass",
+      "test_code": "assert tick([[0, 0, 0], [0, 1, 0], [0, 1, 0]]) == [\n    [0, 0, 0],\n    [0, 0, 0],\n    [0, 0, 0],\n]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test live cells with two live neighbors stay alive",
+      "status": "pass",
+      "test_code": "assert tick([[1, 0, 1], [1, 0, 1], [1, 0, 1]]) == [\n    [0, 0, 0],\n    [1, 0, 1],\n    [0, 0, 0],\n]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test live cells with three live neighbors stay alive",
+      "status": "pass",
+      "test_code": "assert tick([[0, 1, 0], [1, 0, 0], [1, 1, 0]]) == [\n    [0, 0, 0],\n    [1, 0, 0],\n    [1, 1, 0],\n]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test dead cells with three live neighbors become alive",
+      "status": "pass",
+      "test_code": "assert tick([[1, 1, 0], [0, 0, 0], [1, 0, 0]]) == [\n    [0, 0, 0],\n    [1, 1, 0],\n    [0, 0, 0],\n]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test live cells with four or more neighbors die",
+      "status": "pass",
+      "test_code": "assert tick([[1, 1, 1], [1, 1, 1], [1, 1, 1]]) == [\n    [1, 0, 1],\n    [0, 0, 0],\n    [1, 0, 1],\n]",
+      "task_id": 0
+    },
+    {
+      "name": "TestGameOfLife.test bigger matrix",
+      "status": "pass",
+      "test_code": "assert tick(\n    [\n        [1, 1, 0, 1, 1, 0, 0, 0],\n        [1, 0, 1, 1, 0, 0, 0, 0],\n        [1, 1, 1, 0, 0, 1, 1, 1],\n        [0, 0, 0, 0, 0, 1, 1, 0],\n        [1, 0, 0, 0, 1, 1, 0, 0],\n        [1, 1, 0, 0, 0, 1, 1, 1],\n        [0, 0, 1, 0, 1, 0, 0, 1],\n        [1, 0, 0, 0, 0, 0, 1, 1],\n    ]\n) == [\n    [1, 1, 0, 1, 1, 0, 0, 0],\n    [0, 0, 0, 0, 0, 1, 1, 0],\n    [1, 0, 1, 1, 1, 1, 0, 1],\n    [1, 0, 0, 0, 0, 0, 0, 1],\n    [1, 1, 0, 0, 1, 0, 0, 1],\n    [1, 1, 0, 1, 0, 0, 0, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0],\n    [0, 0, 0, 0, 0, 0, 1, 1],\n]",
+      "task_id": 0
+    }
+  ]
+}
