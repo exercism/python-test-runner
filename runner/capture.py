@@ -1,13 +1,9 @@
 """Associate unittest stdout with the test or subtest that produced it."""
 from contextlib import contextmanager
-from dataclasses import dataclass, field
 import unittest
 
 
-@dataclass
-class _SubtestOutput:
-    chunks: list[str] = field(default_factory=list)
-    reported: bool = False
+from .data import _SubtestOutput
 
 
 class StdoutCapture:

@@ -34,10 +34,17 @@ Output = Optional[str]
 
 
 @dataclass
-class TestInfo:
+class SourceRange:
+    """One-based definition and final-source line numbers."""
+
     lineno: int
     end_lineno: int
-    variants: int
+
+
+@dataclass
+class _SubtestOutput:
+    chunks: list[str] = field(default_factory=list)
+    reported: bool = False
 
 
 @dataclass
