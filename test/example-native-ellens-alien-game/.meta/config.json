@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "classes.py"
+    ],
+    "test": [
+      "example_native_ellens_alien_game_test.py"
+    ]
+  }
+}

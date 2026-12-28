@@ -1,13 +1,10 @@
 # Test-source goldens
 
-Each Python file contains a test-source example, and its matching `.txt` file is the expected complete method body.
-`test/test_test_code.py` compares the extracted text with that golden, using the same file-comparison idea as the full `results.json` scenarios.
-The examples cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
-The `adjacent-method` fixture intentionally omits a blank separator to check that the next method is not included in the reported body.
-
-`Class-shape` examples cover directly imported `TestCase` aliases, `unittest` module aliases, helper classes before and after tests, and an indirect `TestCase` base.
-Helper methods deliberately share test-method names to check that source keys retain their class scope.
-
-The lexical source index is an interim strategy, not a general resolver for `pytest` node IDs.
-Before supporting inherited methods, wrapped/decorated callables, parameterized IDs, generated tests, or doctests, review the extraction strategy using collected-item/source metadata and test-style-specific handling.
-Do not assume those runtime test identities map directly to `AST` definition paths.
+Each Python file contains an authored test callable, and its matching `.txt` file is the expected complete body.
+`test/test_test_code.py` loads the fixture definition without executing its test method and compares inspected source with that golden.
+Examples cover multiline statements, conditional branches, cleanup blocks, nested subtests, adjacent methods, aliases, helpers, inherited methods, decorators, multiline signatures, multiline string contents, and single-line definitions.
+The adjacent-method and single-line fixtures intentionally retain their unusual layouts.
+Initial comments must remain in the body, while function headers and decorators must not appear there.
+Source lookup uses callable metadata rather than matching pytest IDs or resolving class bases.
+Same-named functions must keep their own source even when one extractor handles both.
+Doctest and custom/generated-item source remain separate adapter work.

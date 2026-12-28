@@ -1,0 +1,290 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "fail",
+  "tests": [
+    {
+      "name": "test is criticality balanced [variation #10]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #11]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #12]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #13]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #14]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #15]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #16]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #1]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #2]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #3]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #4]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #5]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #6]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #7]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #8]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced [variation #9]",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test is criticality balanced~",
+      "status": "pass",
+      "test_code": "\"\"\"Testing border cases around typical points.\n\nT, n == (800, 500), (625, 800), (500, 1000), etc.\n\n\"\"\"\ntest_data = (\n    (750, 650, True),\n    (799, 501, True),\n    (500, 600, True),\n    (1000, 800, False),\n    (800, 500, False),\n    (800, 500.01, False),\n    (799.99, 500, False),\n    (500.01, 999.99, False),\n    (625, 800, False),\n    (625.99, 800, False),\n    (625.01, 799.99, False),\n    (799.99, 500.01, True),\n    (624.99, 799.99, True),\n    (500, 1000, False),\n    (500.01, 1000, False),\n    (499.99, 1000, True),\n)\nfor variant, data in enumerate(test_data, start=1):\n    temp, neutrons_emitted, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_emitted=neutrons_emitted,\n        expected=expected,\n    ):\n        actual_result = is_criticality_balanced(temp, neutrons_emitted)\n        failure_message = f\"Called is_criticality_balanced({temp}, {neutrons_emitted}).  The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 1
+    },
+    {
+      "name": "test reactor efficiency [variation #10]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 10"
+    },
+    {
+      "name": "test reactor efficiency [variation #11]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 11"
+    },
+    {
+      "name": "test reactor efficiency [variation #12]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 12"
+    },
+    {
+      "name": "test reactor efficiency [variation #13]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 13"
+    },
+    {
+      "name": "test reactor efficiency [variation #1]",
+      "status": "fail",
+      "message": "AssertionError: Called reactor_efficiency(10, 1000, 10000). The function returned deliberately incorrect first round, but the test expected green as the return value.\nassert 'deliberately...t first round' == 'green'\n\n  - green\n  + deliberately incorrect first round",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 1"
+    },
+    {
+      "name": "test reactor efficiency [variation #2]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 2"
+    },
+    {
+      "name": "test reactor efficiency [variation #3]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 3"
+    },
+    {
+      "name": "test reactor efficiency [variation #4]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 4"
+    },
+    {
+      "name": "test reactor efficiency [variation #5]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 5"
+    },
+    {
+      "name": "test reactor efficiency [variation #6]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 6"
+    },
+    {
+      "name": "test reactor efficiency [variation #7]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 7"
+    },
+    {
+      "name": "test reactor efficiency [variation #8]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 8"
+    },
+    {
+      "name": "test reactor efficiency [variation #9]",
+      "status": "pass",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2,
+      "output": "efficiency call 9"
+    },
+    {
+      "name": "test reactor efficiency~",
+      "status": "fail",
+      "message": "One or more variations of this test failed. Details can be found under each [variant#].",
+      "test_code": "voltage = 10\ntheoretical_max_power = 10000\ntest_data = (\n    (1000, \"green\"),\n    (999, \"green\"),\n    (800, \"green\"),\n    (799, \"orange\"),\n    (700, \"orange\"),\n    (600, \"orange\"),\n    (599, \"red\"),\n    (560, \"red\"),\n    (400, \"red\"),\n    (300, \"red\"),\n    (299, \"black\"),\n    (200, \"black\"),\n    (0, \"black\"),\n)\nfor variant, data in enumerate(test_data, start=1):\n    current, expected = data\n    with subtests.test(\n        f\"variation #{variant}\",\n        voltage=voltage,\n        current=current,\n        theoretical_max_power=theoretical_max_power,\n        expected=expected,\n    ):\n        actual_result = reactor_efficiency(voltage, current, theoretical_max_power)\n        failure_message = f\"Called reactor_efficiency({voltage}, {current}, {theoretical_max_power}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 2
+    },
+    {
+      "name": "test fail safe [variation #10]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #11]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #12]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #1]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #2]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #3]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #4]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #5]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #6]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #7]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #8]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe [variation #9]",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    },
+    {
+      "name": "test fail safe~",
+      "status": "pass",
+      "test_code": "temp = 10\nthreshold = 10000\ntest_data = (\n    (399, \"LOW\"),\n    (300, \"LOW\"),\n    (1, \"LOW\"),\n    (0, \"LOW\"),\n    (901, \"NORMAL\"),\n    (1000, \"NORMAL\"),\n    (1099, \"NORMAL\"),\n    (899, \"LOW\"),\n    (700, \"LOW\"),\n    (400, \"LOW\"),\n    (1101, \"DANGER\"),\n    (1200, \"DANGER\"),\n)\nfor variant, (neutrons_per_second, expected) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        temp=temp,\n        neutrons_per_second=neutrons_per_second,\n        threshold=threshold,\n        expected=expected,\n    ):\n        actual_result = fail_safe(temp, neutrons_per_second, threshold)\n        failure_message = f\"Called fail_safe({temp}, {neutrons_per_second}, {threshold}). The function returned {actual_result}, but the test expected {expected} as the return value.\"\n        assert actual_result == expected, failure_message",
+      "task_id": 3
+    }
+  ]
+}

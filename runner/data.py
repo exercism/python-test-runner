@@ -14,10 +14,6 @@ Slug = NewType("Slug", str)
 # a directory
 Directory = NewType("Directory", Path)
 
-# a Pytest-style hierarchy, ./file.py::Class::test_function
-Hierarchy = NewType("Hierarchy", str)
-
-
 class Status(Enum):
     """
     The status of a given test or test session.

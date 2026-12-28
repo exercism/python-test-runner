@@ -1,0 +1,4 @@
+        text = """first
+second
+"""
+        self.assertIn("second", text)

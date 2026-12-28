@@ -1,11 +1,9 @@
 """Pytest hooks that collect student-facing test results."""
 
-from pathlib import Path
-
 import pytest
 
 from .capture import StdoutCapture
-from .data import Hierarchy, Results, Subtest, Test
+from .data import Results, Subtest, Test
 from .errors import (
     format_exception_message,
     format_solution_input_error,
@@ -21,6 +19,8 @@ class ResultsReporter:
         self.results = Results()
         self.tests = {}
         self._subtest_counts = {}
+        self._source_extractor = SourceExtractor()
+        self._test_sources = {}
         self.last_err = None
         self.config = None
         self.solution_dir = solution_dir
@@ -46,6 +46,10 @@ class ResultsReporter:
     def pytest_collection_modifyitems(self, items):
         """Register task metadata and order tests by file and definition."""
         self._register_tasks(items)
+        self._test_sources = {
+            item.nodeid: self._source_extractor.function_source(getattr(item, "obj", None))
+            for item in items
+        }
         sort_by_source(items)
 
     def _register_tasks(self, items):
@@ -82,9 +86,7 @@ class ResultsReporter:
         if report.failed:
             self._record_failure(state, report)
 
-        test_id = Hierarchy(report.nodeid)
-        source = Path(self.config.rootdir) / report.fspath
-        state.test_code = SourceExtractor.function_source(test_id, source)
+        state.test_code = self._test_sources.get(report.nodeid, "")
 
         if parent is not None:
             self._update_parent(parent, state)

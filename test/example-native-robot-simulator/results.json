@@ -1,0 +1,119 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test at origin facing north",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 0, 0)\nassert robot.coordinates == (0, 0)\nassert robot.direction == NORTH",
+      "task_id": 0
+    },
+    {
+      "name": "test at negative position facing south",
+      "status": "pass",
+      "test_code": "robot = Robot(SOUTH, -1, -1)\nassert robot.coordinates == (-1, -1)\nassert robot.direction == SOUTH",
+      "task_id": 0
+    },
+    {
+      "name": "test changes north to east",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 0, 0)\nrobot.move(\"R\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == EAST",
+      "task_id": 0
+    },
+    {
+      "name": "test changes east to south",
+      "status": "pass",
+      "test_code": "robot = Robot(EAST, 0, 0)\nrobot.move(\"R\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == SOUTH",
+      "task_id": 0
+    },
+    {
+      "name": "test changes south to west",
+      "status": "pass",
+      "test_code": "robot = Robot(SOUTH, 0, 0)\nrobot.move(\"R\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == WEST",
+      "task_id": 0
+    },
+    {
+      "name": "test changes west to north",
+      "status": "pass",
+      "test_code": "robot = Robot(WEST, 0, 0)\nrobot.move(\"R\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == NORTH",
+      "task_id": 0
+    },
+    {
+      "name": "test changes north to west",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 0, 0)\nrobot.move(\"L\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == WEST",
+      "task_id": 0
+    },
+    {
+      "name": "test changes west to south",
+      "status": "pass",
+      "test_code": "robot = Robot(WEST, 0, 0)\nrobot.move(\"L\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == SOUTH",
+      "task_id": 0
+    },
+    {
+      "name": "test changes south to east",
+      "status": "pass",
+      "test_code": "robot = Robot(SOUTH, 0, 0)\nrobot.move(\"L\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == EAST",
+      "task_id": 0
+    },
+    {
+      "name": "test changes east to north",
+      "status": "pass",
+      "test_code": "robot = Robot(EAST, 0, 0)\nrobot.move(\"L\")\nassert robot.coordinates == (0, 0)\nassert robot.direction == NORTH",
+      "task_id": 0
+    },
+    {
+      "name": "test facing north increments y",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 0, 0)\nrobot.move(\"A\")\nassert robot.coordinates == (0, 1)\nassert robot.direction == NORTH",
+      "task_id": 0
+    },
+    {
+      "name": "test facing south decrements y",
+      "status": "pass",
+      "test_code": "robot = Robot(SOUTH, 0, 0)\nrobot.move(\"A\")\nassert robot.coordinates == (0, -1)\nassert robot.direction == SOUTH",
+      "task_id": 0
+    },
+    {
+      "name": "test facing east increments x",
+      "status": "pass",
+      "test_code": "robot = Robot(EAST, 0, 0)\nrobot.move(\"A\")\nassert robot.coordinates == (1, 0)\nassert robot.direction == EAST",
+      "task_id": 0
+    },
+    {
+      "name": "test facing west decrements x",
+      "status": "pass",
+      "test_code": "robot = Robot(WEST, 0, 0)\nrobot.move(\"A\")\nassert robot.coordinates == (-1, 0)\nassert robot.direction == WEST",
+      "task_id": 0
+    },
+    {
+      "name": "test moving east and north from readme",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 7, 3)\nrobot.move(\"RAALAL\")\nassert robot.coordinates == (9, 4)\nassert robot.direction == WEST",
+      "task_id": 0
+    },
+    {
+      "name": "test moving west and north",
+      "status": "pass",
+      "test_code": "robot = Robot(NORTH, 0, 0)\nrobot.move(\"LAAARALA\")\nassert robot.coordinates == (-4, 1)\nassert robot.direction == WEST",
+      "task_id": 0
+    },
+    {
+      "name": "test moving west and south",
+      "status": "pass",
+      "test_code": "robot = Robot(EAST, 2, -7)\nrobot.move(\"RRAAAAALA\")\nassert robot.coordinates == (-3, -8)\nassert robot.direction == SOUTH",
+      "task_id": 0
+    },
+    {
+      "name": "test moving east and north",
+      "status": "pass",
+      "test_code": "robot = Robot(SOUTH, 8, 4)\nrobot.move(\"LAAARRRALLLL\")\nassert robot.coordinates == (11, 5)\nassert robot.direction == NORTH",
+      "task_id": 0
+    }
+  ]
+}

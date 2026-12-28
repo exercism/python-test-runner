@@ -1,0 +1,185 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test english language short",
+      "status": "pass",
+      "test_code": "assert truncate(\"Hi\") == \"Hi\"",
+      "task_id": 0
+    },
+    {
+      "name": "test english language long",
+      "status": "pass",
+      "test_code": "assert truncate(\"Hello there\") == \"Hello\"",
+      "task_id": 0
+    },
+    {
+      "name": "test german language short broth",
+      "status": "pass",
+      "test_code": "assert truncate(\"br\u00fche\") == \"br\u00fche\"",
+      "task_id": 0
+    },
+    {
+      "name": "test bulgarian language short good",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u0414\u043e\u0431\u044a\u0440\") == \"\u0414\u043e\u0431\u044a\u0440\"",
+      "task_id": 0
+    },
+    {
+      "name": "test greek language short health",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u03c5\u03b3\u03b5\u03b9\u03ac\") == \"\u03c5\u03b3\u03b5\u03b9\u03ac\"",
+      "task_id": 0
+    },
+    {
+      "name": "test maths short",
+      "status": "pass",
+      "test_code": "assert truncate(\"a=\u03c0r\u00b2\") == \"a=\u03c0r\u00b2\"",
+      "task_id": 0
+    },
+    {
+      "name": "test maths long",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u2205\u228a\u2115\u228a\u2124\u228a\u211a\u228a\u211d\u228a\u2102\") == \"\u2205\u228a\u2115\u228a\u2124\"",
+      "task_id": 0
+    },
+    {
+      "name": "test emoji short",
+      "status": "pass",
+      "test_code": "assert truncate(\"\ud83d\udc87\") == \"\ud83d\udc87\"",
+      "task_id": 0
+    },
+    {
+      "name": "test emoji long",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u2744\ud83c\udf21\ud83e\udd27\ud83e\udd12\ud83c\udfe5\ud83d\udd70\ud83d\ude00\") == \"\u2744\ud83c\udf21\ud83e\udd27\ud83e\udd12\ud83c\udfe5\"",
+      "task_id": 0
+    },
+    {
+      "name": "test royal flush",
+      "status": "pass",
+      "test_code": "assert truncate(\"\ud83c\udcce\ud83c\udcb8\ud83c\udcc5\ud83c\udccb\ud83c\udccd\ud83c\udcc1\ud83c\udcca\") == \"\ud83c\udcce\ud83c\udcb8\ud83c\udcc5\ud83c\udccb\ud83c\udccd\"",
+      "task_id": 0
+    },
+    {
+      "name": "test german language long reimplemented",
+      "status": "pass",
+      "test_code": "assert truncate(\"B\u00e4rteppich\") == \"B\u00e4rte\"",
+      "task_id": 0
+    },
+    {
+      "name": "test kannada is the book in the bag",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u0caa\u0cc1\u0ca4\u0c95 \u0cb5\u0cc1\u0cb0\u0cb2\u0ccd\u0cb2\u0cbf \u0c87\u0ca6\u0cc6\u0caf\u0cbe?\") == \"\u0caa\u0cc1\u0ca4\u0c95 \u0cb5\u0cc1\"",
+      "task_id": 0
+    },
+    {
+      "name": "test hindi the milk vendor is strong",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u0926\u0941\u0917\u094d\u0927\u0935\u093f\u0915\u094d\u0930\u0947\u0924\u093e \u092e\u091c\u092c\u0942\u0924 \u0939\u0948\u0964\") == \"\u0926\u0941\u0917\u094d\u0927\u0935\u093f\u0915\u094d\u0930\u0947\u0924\u093e\"",
+      "task_id": 0
+    },
+    {
+      "name": "test i am the king of the chickens",
+      "status": "pass",
+      "test_code": "assert truncate(\"I am the king of the chickens.\") == \"I am\"",
+      "task_id": 0
+    },
+    {
+      "name": "test urdu my hovercraft is full of eels",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u0645\u06cc\u0631\u0627 \u06c1\u0648\u0648\u0631 \u06a9\u0631\u0627\u0641\u0679 \u0627\u06cc\u0644\u0648\u06ba \u0633\u06d2 \u0628\u06be\u0631\u0627 \u06c1\u0648\u0627 \u06c1\u06d2\u06d4\") == \"\u0645\u06cc\u0631\u0627 \"",
+      "task_id": 0
+    },
+    {
+      "name": "test hungarian my hovercraft is full of eels",
+      "status": "pass",
+      "test_code": "assert truncate(\"A l\u00e9gp\u00e1rn\u00e1s haj\u00f3m tele van angoln\u00e1kkal.\") == \"A l\u00e9g\"",
+      "task_id": 0
+    },
+    {
+      "name": "test amharic my hovercraft is full of snakes",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u12e8\u1294 \u121b\u1295\u12e3\u1260\u1262\u12eb \u1218\u12aa\u1293 \u1260\u12a5\u1263\u1266\u127d \u1270\u121e\u120d\u1277\u120d\") == \"\u12e8\u1294 \u121b\u1295\"",
+      "task_id": 0
+    },
+    {
+      "name": "test burmese my airboat is full of fish",
+      "status": "pass",
+      "test_code": "assert (\n    truncate(\"\u1000\u103b\u103d\u1014\u103a\u1010\u1031\u102c\u103a\u101b\u1032\u1037 \u101c\u1031\u1005\u102e\u1038\u101a\u102c\u1009\u103a\u1019\u103e\u102c \u1004\u102b\u1038\u101b\u103e\u1004\u103a\u1037\u1010\u103d\u1031\u1021\u1015\u103c\u100a\u103a\u1037\u101b\u103e\u102d\u1014\u1031\u1015\u102b\u1010\u101a\u103a\u104b\")\n    == \"\u1000\u103b\u103d\u1014\u103a\u1010\u1031\u102c\u103a\u101b\u1032\u1037\"\n)",
+      "task_id": 0
+    },
+    {
+      "name": "test cantonese my hovercraft is completely filled with eels",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u6211\u96bb\u6c23\u588a\u8239\u88dd\u6eff\u6652\u9c3b\") == \"\u6211\u96bb\u6c23\u588a\u8239\"",
+      "task_id": 0
+    },
+    {
+      "name": "test japanese my hovercraft is full of eels",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u79c1\u306e\u30db\u30d0\u30fc\u30af\u30e9\u30d5\u30c8\u306f\u9c3b\u3067\u3044\u3063\u3071\u3044\u3067\u3059\") == \"\u79c1\u306e\u30db\u30d0\u30fc\"",
+      "task_id": 0
+    },
+    {
+      "name": "test korean so long and thanks for all the fish",
+      "status": "pass",
+      "test_code": "assert truncate(\"t\uc548\ub155\ud788, \uadf8\ub9ac\uace0 \ubb3c\uace0\uae30\ub294 \uace0\ub9c8\uc6e0\uc5b4\uc694\") == \"t\uc548\ub155\ud788,\"",
+      "task_id": 0
+    },
+    {
+      "name": "test emoji hungarian phrasebook spaceship eel",
+      "status": "pass",
+      "test_code": "assert truncate(\"\ud83d\ude31\ud83c\udded\ud83c\uddfa\ud83d\udcd2\ud83d\udef8\ud83d\udc0d\u2049\ufe0f\ufe0f\") == \"\ud83d\ude31\ud83c\udded\ud83c\uddfa\ud83d\udcd2\ud83d\udef8\ud83d\udc0d\"",
+      "task_id": 0
+    },
+    {
+      "name": "test kurdish goodbye and thanks for all the fish",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u062e\u0648\u0627\u062a \u0644\u06d5\u06af\u06d5\u06b5\u060c \u0648 \u0633\u0648\u067e\u0627\u0633 \u0628\u06c6 \u0647\u06d5\u0645\u0648\u0648 \u0645\u0627\u0633\u06cc\u06cc\u06d5\u06a9\u0627\u0646.\") == \"\u062e\u0648\u0627\u062a \"",
+      "task_id": 0
+    },
+    {
+      "name": "test khmer i am the king of the chickens",
+      "status": "pass",
+      "test_code": "assert truncate(\"\u1781\u17d2\u1789\u17bb\u17c6\u1782\u17ba\u1787\u17b6\u179f\u17d2\u178f\u17c1\u1785\u1793\u17c3\u179f\u178f\u17d2\u179c\u1798\u17b6\u1793\u17cb\u17d4\") == \"\u1781\u17d2\u1789\u17bb\u17c6\u1782\u17ba\u1787\u17b6\u179f\u17d2\u178f\u17c1\u1785\"",
+      "task_id": 0
+    },
+    {
+      "name": "test english with ascii whitespace",
+      "status": "pass",
+      "test_code": "assert truncate(\" I\\t \") == \" I\"",
+      "task_id": 0
+    },
+    {
+      "name": "test english with unicode whitespace",
+      "status": "pass",
+      "test_code": "assert truncate(\"\\u2003\\u2006I\\u200a\\u202f\") == \"\\u2003\\u2006I\"",
+      "task_id": 0
+    },
+    {
+      "name": "test amharic with unicode whitespace",
+      "status": "pass",
+      "test_code": "assert truncate(\"\\u205f\u12a5\u1294\\u2004\\u2008\") == \"\\u205f\u12a5\u1294\"",
+      "task_id": 0
+    },
+    {
+      "name": "test urdu with unicode whitespace",
+      "status": "pass",
+      "test_code": "assert truncate(\"\\u2007\u0645\u06cc\u06ba\\u3000\") == \"\u0645\u06cc\u06ba\\u3000\"",
+      "task_id": 0
+    },
+    {
+      "name": "test hebrew with ascii whitespace",
+      "status": "pass",
+      "test_code": "assert truncate(\" \u05d0\u05e0\u05d9\\t\") == \"\u05d0\u05e0\u05d9\\t\"",
+      "task_id": 0
+    }
+  ]
+}

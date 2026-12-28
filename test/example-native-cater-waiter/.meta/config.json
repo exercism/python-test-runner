@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "sets.py"
+    ],
+    "test": [
+      "example_native_cater_waiter_test.py"
+    ]
+  }
+}

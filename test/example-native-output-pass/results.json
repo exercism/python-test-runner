@@ -1,0 +1,39 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test plain output",
+      "status": "pass",
+      "test_code": "assert echo(\"ordinary passing output\") == \"ordinary passing output\"",
+      "task_id": 0,
+      "output": "ordinary passing output"
+    },
+    {
+      "name": "test passing subtests",
+      "status": "pass",
+      "test_code": "print(\"before\")\nwith subtests.test(\"variation #1\"):\n    assert echo(\"first child\") == \"first child\"\nprint(\"between\")\nwith subtests.test(\"variation #2\"):\n    assert echo(\"second child\") == \"second child\"\nprint(\"after\")",
+      "task_id": 0,
+      "output": "before\nbetween\nafter"
+    },
+    {
+      "name": "test passing subtests [variation #1]",
+      "status": "pass",
+      "test_code": "print(\"before\")\nwith subtests.test(\"variation #1\"):\n    assert echo(\"first child\") == \"first child\"\nprint(\"between\")\nwith subtests.test(\"variation #2\"):\n    assert echo(\"second child\") == \"second child\"\nprint(\"after\")",
+      "task_id": 0,
+      "output": "first child"
+    },
+    {
+      "name": "test passing subtests [variation #2]",
+      "status": "pass",
+      "test_code": "print(\"before\")\nwith subtests.test(\"variation #1\"):\n    assert echo(\"first child\") == \"first child\"\nprint(\"between\")\nwith subtests.test(\"variation #2\"):\n    assert echo(\"second child\") == \"second child\"\nprint(\"after\")",
+      "task_id": 0,
+      "output": "second child"
+    }
+  ]
+}
