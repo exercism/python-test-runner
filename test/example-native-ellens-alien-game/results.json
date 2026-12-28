@@ -1,0 +1,113 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test alien has correct initial coordinates~",
+      "status": "pass",
+      "test_code": "\"\"\"Test that the Alien class gets correctly initialised.\"\"\"\nalien = Alien(2, -1)\nerror_message = f\"Created a new Alien by calling Alien(2, -1). The Alien was initialized to position {(alien.x_coordinate, alien.y_coordinate)}, but the tests expected the object to be at position (2, -1)\"\nassert (2, -1) == (alien.x_coordinate, alien.y_coordinate), error_message",
+      "task_id": 1
+    },
+    {
+      "name": "test alien has health~",
+      "status": "pass",
+      "test_code": "alien = Alien(0, 0)\nerror_message = f\"Created a new Alien by calling Alien(0, 0). The new Alien has a health of {alien.health}, but the tests expect health = 3.\"\nassert 3 == alien.health, error_message",
+      "task_id": 1
+    },
+    {
+      "name": "test alien instance variables~",
+      "status": "pass",
+      "test_code": "\"\"\"Test instance variables are unique to specific instances.\"\"\"\nalien_one = Alien(-8, -1)\nalien_two = Alien(2, 5)\ncoord_x_error = f\"Created two new Aliens by assigning alien_one = Alien(-8, -1) and alien_two = Alien(2, 5). Both Aliens x coordinates were {alien_two.x_coordinate}, but the tests expect alien_one and alien_two to have different x positions.\"\ncoord_y_error = f\"Created two new Aliens by assigning alien_one = Alien(-8, -1) and alien_two = Alien(2, 5). Both Aliens y coordinates were {alien_two.y_coordinate}, but the tests expect alien_one and alien_two to have different y positions.\"\nassert not alien_one.x_coordinate == alien_two.x_coordinate, coord_x_error\nassert not alien_one.y_coordinate == alien_two.y_coordinate, coord_y_error",
+      "task_id": 1
+    },
+    {
+      "name": "test alien hit method [variation #1]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method [variation #2]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method [variation #3]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method [variation #4]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method [variation #5]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method [variation #6]",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien hit method~",
+      "status": "pass",
+      "test_code": "\"\"\"Test class methods work as specified.\n\nThere are two valid interpretations for this method/task.\n`self.health -= 1` and `self.health = max(0, self.health - 1)`\nThe tests for this task reflect this ambiguity.\n\"\"\"\ntest_data = [1, 2, 3, 4, 5, 6]\nresult_data = [(2,), (1,), (0,), (0, -1), (0, -2), (0, -3)]\nfor variant, (iterations, expected) in enumerate(\n    zip(test_data, result_data), start=1\n):\n    alien = Alien(2, 2)\n    with subtests.test(\n        f\"variation #{variant}\", iterations=iterations, expected=expected\n    ):\n        for _ in range(iterations):\n            alien.hit()\n        error_message = f\"Called hit() {iterations} time(s) on a newly created Alien. The Aliens health is now {alien.health}, but the tests expected it to be in {expected} after decrementing 1 health point {iterations} time(s).\"\n        assert alien.health in expected, error_message",
+      "task_id": 2
+    },
+    {
+      "name": "test alien is alive method~",
+      "status": "pass",
+      "test_code": "\"\"\"Test the is_alive() method returns the expected values after a number of hits.\"\"\"\nalien = Alien(0, 1)\nalive_error = \"Created a new Alien and called hit(). The function is_alive() is returning False (dead) while alien.health is greater than 0.\"\ndead_error = \"Created a new Alien and called hit(). The function is_alive() is returning True (alive) while alien.health is less than or equal to 0.\"\nfor _ in range(5):\n    alien.hit()\n    if alien.health > 0:\n        assert alien.is_alive(), alive_error\n    else:\n        assert not alien.is_alive(), dead_error",
+      "task_id": 3
+    },
+    {
+      "name": "test alien teleport method~",
+      "status": "pass",
+      "test_code": "\"\"\"Test the teleport method updates the alien's coordinates.\"\"\"\nalien = Alien(0, 0)\nalien.teleport(-1, -4)\nerror_message = f\"Called alien.teleport(-1,-4) on a newly created Alien. The Alien was found at position {(alien.x_coordinate, alien.y_coordinate)}, but the tests expected it at position (-1, -4).\"\nassert (-1, -4) == (alien.x_coordinate, alien.y_coordinate), error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test alien collision detection method~",
+      "status": "pass",
+      "test_code": "\"\"\"Test the collision_detection() method can be called and returns None.\"\"\"\nalien = Alien(7, 3)\nerror_message = f\"Created a new Alien at (7,3) and called alien.collision_detection(Alien(7, 2)). The method returned {alien.collision_detection(Alien(7, 2))}, but the tests expected None.\"\nassert alien.collision_detection(Alien(7, 2)) is None, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test alien class variable~",
+      "status": "pass",
+      "test_code": "\"\"\"Test class attribute/variables are identical across instances.\"\"\"\nalien_one, alien_two = (Alien(0, 2), Alien(-6, -1))\ncreated_error_message = f\"Created two new Aliens and requested the total_aliens_created attribute for each one. Received {(alien_one.total_aliens_created, alien_two.total_aliens_created)} for total_aliens_created, but the tests expect the class attributes for each newly created Alien to be identical.\"\nassert (\n    alien_two.total_aliens_created == alien_one.total_aliens_created\n), created_error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test alien health is instance variable~",
+      "status": "pass",
+      "test_code": "\"\"\"Test the health is an instance variable and not a class variable.\"\"\"\nalien_one, alien_two = (Alien(0, 2), Alien(-6, -1))\nalien_one.hit()\nerror_message = f\"Created two new Aliens and called hit() on one of them. Received {(alien_one.health, alien_two.health)} for health, but the tests expect them to have different health as only one was hit. Are you using a class variable for the health?\"\nassert alien_two.health != alien_one.health, error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test alien total aliens created~",
+      "status": "pass",
+      "test_code": "\"\"\"Test total_aliens_created class variable increments upon object instantiation.\"\"\"\nAlien.total_aliens_created = 0\naliens = [Alien(-2, 6)]\nerror_message = f\"Created a new Alien and called total_aliens_created for it. {aliens[0].total_aliens_created} was returned, but the tests expected that total_aliens_created would equal 1.\"\nassert 1 == aliens[0].total_aliens_created, error_message\naliens.append(Alien(3, 5))\naliens.append(Alien(-5, -5))\n\ndef error_text(alien, variable):\n    return f\"Created two additional Aliens for the session. Alien number {alien}'s total_aliens_created variable is equal to {variable}, but the tests expected all total_aliens_created variables for all instances to be equal to number of alien instances created (i.e. 3).\"\n\nassert 3 == aliens[0].total_aliens_created, error_text(1, aliens[0])\nassert 3 == aliens[1].total_aliens_created, error_text(2, aliens[1])\nassert 3 == aliens[2].total_aliens_created, error_text(3, aliens[2])",
+      "task_id": 6
+    },
+    {
+      "name": "test new aliens collection~",
+      "status": "pass",
+      "test_code": "\"\"\"Test that the user knows how to create objects themselves.\"\"\"\ntest_data = [(-2, 6), (1, 5), (-4, -3)]\nactual_result = new_aliens_collection(test_data)\nlength_message = f\"We called your function with a list of coordinates that was {len(test_data)} items long, but the list of Alien objects returned was {len(actual_result)} items long.\"\nassert len(test_data) == len(actual_result), length_message\nfor obj in actual_result:\n    object_message = \"new_aliens_collection() must return a list of Alien objects.\"\n    assert isinstance(obj, Alien), object_message\nfor position, obj in zip(test_data, actual_result):\n    position_message = f\"After calling new_aliens_collection({test_data}), found {obj} initialized to position {(obj.x_coordinate, obj.y_coordinate)}, but the tests expected {obj} to be at position {position} instead.\"\n    assert position == (obj.x_coordinate, obj.y_coordinate), position_message",
+      "task_id": 7
+    }
+  ]
+}

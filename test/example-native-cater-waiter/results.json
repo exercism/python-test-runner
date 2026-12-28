@@ -1,0 +1,551 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test clean ingredients [variation #10]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #11]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #12]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #13]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #14]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #15]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #16]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #17]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #18]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #19]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #20]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #21]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #6]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #7]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #8]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients [variation #9]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test clean ingredients~",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.recipes_with_duplicates[::3],\n    recipe_data.recipes_without_duplicates[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"recipes with duplicated ingredients\",\n        result=\"recipe ingredients de-duped\",\n    ):\n        error_msg = f\"Expected the ingredient list for {item[0]} to be de-duplicated, but the ingredients were not cleaned as expected.\"\n        assert clean_ingredients(item[0], item[1]) == (\n            result[1],\n            result[2],\n        ), error_msg",
+      "task_id": 1
+    },
+    {
+      "name": "test check drinks [variation #10]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #11]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #12]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #13]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #14]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #15]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #16]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #17]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #18]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #19]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #20]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #6]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #7]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #8]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks [variation #9]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test check drinks~",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.all_drinks[::2], recipe_data.drink_names[::2])\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\", iputs=\"all drinks\", results=\"drinks classified\"\n    ):\n        error_msg = f\"Expected {result} for {item}, but got something else instead.\"\n        assert check_drinks(item[0], item[1]) == result, error_msg",
+      "task_id": 2
+    },
+    {
+      "name": "test categorize dish [variation #10]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #11]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #12]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #13]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #14]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #15]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #16]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #17]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #18]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #19]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #20]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #21]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #6]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #7]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #8]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish [variation #9]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test categorize dish~",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    sorted(recipe_data.recipes_without_duplicates, reverse=True)[::3],\n    recipe_data.dishes_categorized[::3],\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"categorized dishes\",\n    ):\n        error_message = f\"Expected category {result} for {item[0]}, but got a different category instead.\"\n        assert categorize_dish(item[1], item[2]) == result, error_message",
+      "task_id": 3
+    },
+    {
+      "name": "test tag special ingredients [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients [variation #6]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test tag special ingredients~",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.dishes_to_special_label[::3], recipe_data.dishes_labeled[::3]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all recipes list\",\n        results=\"special ingredients tagged\",\n    ):\n        error_message = (\n            f\"Expected {result} for {item}, but got something else instead.\"\n        )\n        assert tag_special_ingredients(item) == result, error_message",
+      "task_id": 4
+    },
+    {
+      "name": "test compile ingredients [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test compile ingredients [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test compile ingredients [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test compile ingredients [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test compile ingredients [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test compile ingredients~",
+      "status": "pass",
+      "test_code": "test_data = zip(\n    recipe_data.ingredients_only, [VEGAN, VEGETARIAN, PALEO, KETO, OMNIVORE]\n)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"all ingredients for all recipes\",\n        result=\"combined list of ingredients for all dishes\",\n    ):\n        error_message = \"Expected a proper set of combined ingredients, but something went wrong.\"\n        assert compile_ingredients(item) == result, error_message",
+      "task_id": 5
+    },
+    {
+      "name": "test separate appetizers [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test separate appetizers [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test separate appetizers [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test separate appetizers [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test separate appetizers [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test separate appetizers~",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_appetizers, recipe_data.dishes_cleaned)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"dishes with appetizers\",\n        results=\"appetizers only\",\n    ):\n        error_message = \"Expected only appetizers returned, but some dishes remain in the group.\"\n        result_type_error = f\"You returned {type(separate_appetizers(item[0], item[1]))}, but a list was expected.\"\n        assert isinstance(\n            separate_appetizers(item[0], item[1]), list\n        ), result_type_error\n        assert sorted(separate_appetizers(item[0], item[1])) == sorted(\n            result\n        ), error_message",
+      "task_id": 6
+    },
+    {
+      "name": "test singleton ingredients [variation #1]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    },
+    {
+      "name": "test singleton ingredients [variation #2]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    },
+    {
+      "name": "test singleton ingredients [variation #3]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    },
+    {
+      "name": "test singleton ingredients [variation #4]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    },
+    {
+      "name": "test singleton ingredients [variation #5]",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    },
+    {
+      "name": "test singleton ingredients~",
+      "status": "pass",
+      "test_code": "test_data = zip(recipe_data.dishes_and_overlap, recipe_data.singletons)\nfor variant, (item, result) in enumerate(test_data, start=1):\n    with subtests.test(\n        f\"variation #{variant}\",\n        inputs=\"overlapping ingredients\",\n        results=\"ingredients in only one dish\",\n    ):\n        error_message = \"Expected only ingredients that belong to exactly one dish, but got multi-dish ingredients instead.\"\n        assert singleton_ingredients(item[0], item[1]) == result, error_message",
+      "task_id": 7
+    }
+  ]
+}

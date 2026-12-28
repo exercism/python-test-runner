@@ -1,0 +1,155 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test pop gets element from the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(7)\nassert lst.pop() == 7",
+      "task_id": 0
+    },
+    {
+      "name": "test push pop respectively add remove at the end of the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(11)\nlst.push(13)\nassert lst.pop() == 13\nassert lst.pop() == 11",
+      "task_id": 0
+    },
+    {
+      "name": "test shift gets an element from the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(17)\nassert lst.shift() == 17",
+      "task_id": 0
+    },
+    {
+      "name": "test shift gets first element from the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(23)\nlst.push(5)\nassert lst.shift() == 23\nassert lst.shift() == 5",
+      "task_id": 0
+    },
+    {
+      "name": "test unshift adds element at start of the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.unshift(23)\nlst.unshift(5)\nassert lst.shift() == 5\nassert lst.shift() == 23",
+      "task_id": 0
+    },
+    {
+      "name": "test pop push shift and unshift can be used in any order",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(1)\nlst.push(2)\nassert lst.pop() == 2\nlst.push(3)\nassert lst.shift() == 1\nlst.unshift(4)\nlst.push(5)\nassert lst.shift() == 4\nassert lst.pop() == 5\nassert lst.shift() == 3",
+      "task_id": 0
+    },
+    {
+      "name": "test count an empty list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nassert len(lst) == 0",
+      "task_id": 0
+    },
+    {
+      "name": "test count a list with items",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(37)\nlst.push(1)\nassert len(lst) == 2",
+      "task_id": 0
+    },
+    {
+      "name": "test count is correct after mutation",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(31)\nassert len(lst) == 1\nlst.unshift(43)\nassert len(lst) == 2\nlst.shift()\nassert len(lst) == 1\nlst.pop()\nassert len(lst) == 0",
+      "task_id": 0
+    },
+    {
+      "name": "test popping to empty doesn t break the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(41)\nlst.push(59)\nlst.pop()\nlst.pop()\nlst.push(47)\nassert len(lst) == 1\nassert lst.pop() == 47",
+      "task_id": 0
+    },
+    {
+      "name": "test shifting to empty doesn t break the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(41)\nlst.push(59)\nlst.shift()\nlst.shift()\nlst.push(47)\nassert len(lst) == 1\nassert lst.shift() == 47",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the only element",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(61)\nlst.delete(61)\nassert len(lst) == 0",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the element with the specified value from the list",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(71)\nlst.push(83)\nlst.push(79)\nlst.delete(83)\nassert len(lst) == 2\nassert lst.pop() == 79\nassert lst.shift() == 71",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the element with the specified value from the list re assigns tail",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(71)\nlst.push(83)\nlst.push(79)\nlst.delete(83)\nassert len(lst) == 2\nassert lst.pop() == 79\nassert lst.pop() == 71",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the element with the specified value from the list re assigns head",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(71)\nlst.push(83)\nlst.push(79)\nlst.delete(83)\nassert len(lst) == 2\nassert lst.shift() == 71\nassert lst.shift() == 79",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the first of two elements",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(97)\nlst.push(101)\nlst.delete(97)\nassert len(lst) == 1\nassert lst.pop() == 101",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes the second of two elements",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(97)\nlst.push(101)\nlst.delete(101)\nassert len(lst) == 1\nassert lst.pop() == 97",
+      "task_id": 0
+    },
+    {
+      "name": "test deletes only the first occurrence",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(73)\nlst.push(9)\nlst.push(9)\nlst.push(107)\nlst.delete(9)\nassert len(lst) == 3\nassert lst.pop() == 107\nassert lst.pop() == 9\nassert lst.pop() == 73",
+      "task_id": 0
+    },
+    {
+      "name": "test using pop raises an error if the list is empty",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nwith pytest.raises(IndexError) as err:\n    lst.pop()\nassert type(err.value) == IndexError\nassert err.value.args[0] == \"List is empty\"",
+      "task_id": 0
+    },
+    {
+      "name": "test can return with pop and then raise an error if empty",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(1)\nlst.unshift(5)\nassert lst.pop() == 1\nassert lst.pop() == 5\nwith pytest.raises(IndexError) as err:\n    lst.pop()\nassert type(err.value) == IndexError\nassert err.value.args[0] == \"List is empty\"",
+      "task_id": 0
+    },
+    {
+      "name": "test using shift raises an error if the list is empty",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nwith pytest.raises(IndexError) as err:\n    lst.shift()\nassert type(err.value) == IndexError\nassert err.value.args[0] == \"List is empty\"",
+      "task_id": 0
+    },
+    {
+      "name": "test can return with shift and then raise an error if empty",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(1)\nlst.unshift(5)\nassert lst.pop() == 1\nassert lst.shift() == 5\nwith pytest.raises(IndexError) as err:\n    lst.shift()\nassert type(err.value) == IndexError\nassert err.value.args[0] == \"List is empty\"",
+      "task_id": 0
+    },
+    {
+      "name": "test using delete raises an error if the list is empty",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nwith pytest.raises(ValueError) as err:\n    lst.delete(0)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"Value not found\"",
+      "task_id": 0
+    },
+    {
+      "name": "test using delete raises an error if the value is not found",
+      "status": "pass",
+      "test_code": "lst = LinkedList()\nlst.push(5)\nlst.push(7)\nassert lst.pop() == 7\nwith pytest.raises(ValueError) as err:\n    lst.delete(7)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"Value not found\"",
+      "task_id": 0
+    }
+  ]
+}

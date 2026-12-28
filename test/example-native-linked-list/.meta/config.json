@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "linked_list.py"
+    ],
+    "test": [
+      "example_native_linked_list_test.py"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Keep comments at the beginning of the body.
+self.assertTrue(value is None)

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "leap.py"
+    ],
+    "test": [
+      "example_native_leap_test.py"
+    ]
+  }
+}

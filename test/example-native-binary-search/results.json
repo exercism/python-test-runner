@@ -1,0 +1,77 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "test finds a value in an array with one element",
+      "status": "pass",
+      "test_code": "assert find([6], 6) == 0",
+      "task_id": 0
+    },
+    {
+      "name": "test finds a value in the middle of an array",
+      "status": "pass",
+      "test_code": "assert find([1, 3, 4, 6, 8, 9, 11], 6) == 3",
+      "task_id": 0
+    },
+    {
+      "name": "test finds a value at the beginning of an array",
+      "status": "pass",
+      "test_code": "assert find([1, 3, 4, 6, 8, 9, 11], 1) == 0",
+      "task_id": 0
+    },
+    {
+      "name": "test finds a value at the end of an array",
+      "status": "pass",
+      "test_code": "assert find([1, 3, 4, 6, 8, 9, 11], 11) == 6",
+      "task_id": 0
+    },
+    {
+      "name": "test finds a value in an array of odd length",
+      "status": "pass",
+      "test_code": "assert find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 634], 144) == 9",
+      "task_id": 0
+    },
+    {
+      "name": "test finds a value in an array of even length",
+      "status": "pass",
+      "test_code": "assert find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377], 21) == 5",
+      "task_id": 0
+    },
+    {
+      "name": "test identifies that a value is not included in the array",
+      "status": "pass",
+      "test_code": "with pytest.raises(ValueError) as err:\n    find([1, 3, 4, 6, 8, 9, 11], 7)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"value not in array\"",
+      "task_id": 0
+    },
+    {
+      "name": "test a value smaller than the array s smallest value is not found",
+      "status": "pass",
+      "test_code": "with pytest.raises(ValueError) as err:\n    find([1, 3, 4, 6, 8, 9, 11], 0)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"value not in array\"",
+      "task_id": 0
+    },
+    {
+      "name": "test a value larger than the array s largest value is not found",
+      "status": "pass",
+      "test_code": "with pytest.raises(ValueError) as err:\n    find([1, 3, 4, 6, 8, 9, 11], 13)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"value not in array\"",
+      "task_id": 0
+    },
+    {
+      "name": "test nothing is found in an empty array",
+      "status": "pass",
+      "test_code": "with pytest.raises(ValueError) as err:\n    find([], 1)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"value not in array\"",
+      "task_id": 0
+    },
+    {
+      "name": "test nothing is found when the left and right bounds cross",
+      "status": "pass",
+      "test_code": "with pytest.raises(ValueError) as err:\n    find([1, 2], 0)\nassert type(err.value) == ValueError\nassert err.value.args[0] == \"value not in array\"",
+      "task_id": 0
+    }
+  ]
+}

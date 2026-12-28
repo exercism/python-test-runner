@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "robot_simulator.py"
+    ],
+    "test": [
+      "example_native_robot_simulator_test.py"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "micro_blog.py"
+    ],
+    "test": [
+      "example_native_micro_blog_test.py"
+    ]
+  }
+}

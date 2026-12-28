@@ -1,0 +1,10 @@
+{
+  "files": {
+    "solution": [
+      "binary_search.py"
+    ],
+    "test": [
+      "example_native_binary_search_test.py"
+    ]
+  }
+}

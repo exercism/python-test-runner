@@ -31,21 +31,41 @@ Parent/child classification also remains independent of label text when formatti
 ## Source-text goldens
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.
-`test_test_code.py` compares the runner's extracted text with that golden.
+`test_test_code.py` loads the authored fixture callable and compares extracted text with that golden.
+`runner/source.py` reads the callable pytest collected, rather than interpreting its node ID as an AST path.
+The extractor unwraps decorated callables with standard inspection metadata and caches source per callable for one reporter run.
+A small `AST`/`token` pass identifies the actual function body, preserving initial comments and supporting multiline signatures and single-line definitions.
 
-`runner/source.py` owns extraction and its cache.
-`runner/sort.py` orders pytest items using their collected metadata.
-The runner's `dataclasses`, including source ranges and capture frames, live in `runner/data.py`.
+Unavailable callable source produces an empty `test_code`; it does not prevent pytest from executing the test.
+The runner's dataclasses, including source ranges and capture frames, remain in `runner/data.py`.
+The goldens cover complete statements, trailing branches, nested subtests, adjacent definitions, aliases, inherited methods, decorated methods, and signature shapes.
+A separate check exercises same-named functions with different bodies through one extractor instance.
+Doctest and custom/generated-item source require their own adapters; this function adapter does not infer test origin or rewrite submitted source.
 
-These regression tests cover multiline assertions, conditional branches, cleanup blocks, nested subtests, and adjacent methods.
-The text goldens require the complete method body without including the following method.
-Class-shape examples also cover TestCase aliases, module aliases, helper classes, and indirect bases.
-`example-source-class-aliases` verifies full-response reporting for aliased unittest classes alongside non-test helpers with matching method names.
-The extractor tracks lexical class scope without resolving base classes; this does not add inherited-method, parameterized-ID, or doctest source support.
+## Native pytest exercise samples
 
-The lexical source index is an interim strategy, not a general resolver for pytest node IDs.
-Before supporting inherited methods, wrapped/decorated callables, parameterized IDs, generated tests, or doctests, review the extraction strategy using collected-item/source metadata and test-style-specific handling.
-Do not assume those runtime test identities map directly to AST definition paths.
+The `example-native-*` directories contain copies of five practice and three concept exercise examples and tests.
+The source content snapshot is commit `1129af20f14134752dd4f2da8480e34617641e88` of `exercism/python`.
+The content repository originals are unchanged.
+
+| Exercise | Main coverage |
+| --- | --- |
+| Leap | Boolean identity assertions |
+| Binary Search | Normal results and exception checks |
+| Robot Simulator | Stateful objects |
+| Micro Blog | Unicode string values |
+| Linked List | Operation sequences and exceptions |
+| Meltdown Mitigation | Labeled native subtests and task IDs |
+| Cater Waiter | Module-scoped data fixture, support modules, and labeled subtests |
+| Ellen's Alien Game | Objects, multiline assertions, and subtests |
+
+The native copies replace unittest assertions with equivalent native assertions, `assertRaises` with `pytest.raises`, and `subTest` with the `subtests` fixture.
+Cater Waiter's module-scoped `recipe_data` fixture supplies its existing data module, preserving generator consumption and shared module-data semantics.
+Conversion validation compared 242 passing result rows with the copied unittest versions, matching normalized labels, outcomes, task IDs, and stdout.
+Source text and native display names are reviewed in their own complete-response goldens.
+`example-native-meltdown-failure` reuses the Meltdown tests with a deliberately faulty copied solution: the first efficiency round fails, later rounds pass, each prints its call number, and the parent remains failed.
+`example-native-output-pass` protects stdout from an ordinary passing function and an all-passing native subtest group, including parent output before, between, and after children.
+Parameterization remains a separate follow-up; these examples are a representative first batch, not exhaustive native-pytest coverage.
 
 ## Collection order
 
