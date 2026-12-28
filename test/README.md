@@ -19,6 +19,15 @@ The `broken.py` files in the syntax scenarios intentionally contain invalid Pyth
 They are fixture inputs, not modules to import directly or collect as runner tests.
 The existing `example-*` exclusion in `pytest.ini` keeps them out of outer test discovery.
 
+## Runtime subtest identity
+
+`example-runtime-subtests` checks `unittest` and `native-pytest` `subtests` that share a label, use labels containing parentheses, or have no message label at all.
+The `complete-response` golden keeps each round's outcome and output separate, including a failed round followed by a passing one.
+Children inherit their task metadata directly from their parent.
+Children's internal identities combine the full parent node ID with a per-parent report sequence; those identities add no fields to the report JSON.
+Display labels are taken from the `subtest` context and are not used as dictionary keys.
+Parent/child classification also remains independent of label text when formatting `concept-exercise` results.
+
 ## Source-text goldens
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.

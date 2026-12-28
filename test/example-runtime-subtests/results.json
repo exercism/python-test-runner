@@ -1,0 +1,78 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "fail",
+  "tests": [
+    {
+      "name": "Runtime > repeated labels [round (same label)]",
+      "status": "fail",
+      "message": "AssertionError: 1 != 2",
+      "test_code": "with self.subTest(\"round (same label)\", items=[1]):\n    print(\"first child\")\n    self.assertEqual(echo(1), 2)\nwith self.subTest(\"round (same label)\", items=[2]):\n    print(\"second child\")\n    self.assertEqual(echo(2), 2)\nprint(\"parent after\")",
+      "task_id": 1,
+      "output": "first child"
+    },
+    {
+      "name": "Runtime > repeated labels [round (same label)]",
+      "status": "pass",
+      "test_code": "with self.subTest(\"round (same label)\", items=[1]):\n    print(\"first child\")\n    self.assertEqual(echo(1), 2)\nwith self.subTest(\"round (same label)\", items=[2]):\n    print(\"second child\")\n    self.assertEqual(echo(2), 2)\nprint(\"parent after\")",
+      "task_id": 1,
+      "output": "second child"
+    },
+    {
+      "name": "Runtime > repeated labels~",
+      "status": "fail",
+      "message": "One or more variations of this test failed. Details can be found under each [variant#].",
+      "test_code": "with self.subTest(\"round (same label)\", items=[1]):\n    print(\"first child\")\n    self.assertEqual(echo(1), 2)\nwith self.subTest(\"round (same label)\", items=[2]):\n    print(\"second child\")\n    self.assertEqual(echo(2), 2)\nprint(\"parent after\")",
+      "task_id": 1,
+      "output": "parent after"
+    },
+    {
+      "name": "Runtime > other labels",
+      "status": "pass",
+      "test_code": "with self.subTest(\"plain label\", items=[]):\n    print(\"named child\")\n    self.assertEqual(echo(3), 3)\nwith self.subTest(items=[]):\n    print(\"unnamed child\")\n    self.assertEqual(echo(4), 4)\nprint(\"other parent after\")",
+      "task_id": 2,
+      "output": "unnamed child"
+    },
+    {
+      "name": "Runtime > other labels [plain label]",
+      "status": "pass",
+      "test_code": "with self.subTest(\"plain label\", items=[]):\n    print(\"named child\")\n    self.assertEqual(echo(3), 3)\nwith self.subTest(items=[]):\n    print(\"unnamed child\")\n    self.assertEqual(echo(4), 4)\nprint(\"other parent after\")",
+      "task_id": 2,
+      "output": "named child"
+    },
+    {
+      "name": "Runtime > other labels~",
+      "status": "pass",
+      "test_code": "with self.subTest(\"plain label\", items=[]):\n    print(\"named child\")\n    self.assertEqual(echo(3), 3)\nwith self.subTest(items=[]):\n    print(\"unnamed child\")\n    self.assertEqual(echo(4), 4)\nprint(\"other parent after\")",
+      "task_id": 2,
+      "output": "other parent after"
+    },
+    {
+      "name": "test native rounds [round (same label)]",
+      "status": "fail",
+      "message": "assert 1 == 2\n +  where 1 = echo(1)",
+      "test_code": "with subtests.test(\"round (same label)\", items=[1]):\n    print(\"native first child\")\n    assert echo(1) == 2\nwith subtests.test(\"round (same label)\", items=[2]):\n    print(\"native second child\")\n    assert echo(2) == 2\nprint(\"native parent after\")",
+      "task_id": 3,
+      "output": "native first child"
+    },
+    {
+      "name": "test native rounds [round (same label)]",
+      "status": "pass",
+      "test_code": "with subtests.test(\"round (same label)\", items=[1]):\n    print(\"native first child\")\n    assert echo(1) == 2\nwith subtests.test(\"round (same label)\", items=[2]):\n    print(\"native second child\")\n    assert echo(2) == 2\nprint(\"native parent after\")",
+      "task_id": 3,
+      "output": "native second child"
+    },
+    {
+      "name": "test native rounds~",
+      "status": "fail",
+      "message": "One or more variations of this test failed. Details can be found under each [variant#].",
+      "test_code": "with subtests.test(\"round (same label)\", items=[1]):\n    print(\"native first child\")\n    assert echo(1) == 2\nwith subtests.test(\"round (same label)\", items=[2]):\n    print(\"native second child\")\n    assert echo(2) == 2\nprint(\"native parent after\")",
+      "task_id": 3,
+      "output": "native parent after"
+    }
+  ]
+}
