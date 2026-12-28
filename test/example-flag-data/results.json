@@ -1,0 +1,18 @@
+{
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
+  "status": "pass",
+  "tests": [
+    {
+      "name": "ExampleFlagData > flag strings are ordinary data",
+      "status": "pass",
+      "test_code": "for text in (\"--tb=long\", \"--tb long\"):\n    self.assertEqual(echo(text), text)",
+      "task_id": 0,
+      "output": "--tb=long\n--tb long"
+    }
+  ]
+}

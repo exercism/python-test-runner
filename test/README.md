@@ -46,6 +46,15 @@ Its file and method names deliberately disagree with the intended order.
 Those collection-only checks do not establish complete result-reporting support for those styles.
 Existing concept-exercise JSON presentation remains governed by task IDs and names.
 
+## Traceback flags and JSON
+
+Every full-response golden runs with the normal runner settings.
+Four additional comparisons check that `--tb=long` and `--tb long` preserve the complete golden JSON for a failing test and a collection error.
+`test_arguments.py` checks the default traceback setting, both flag forms, repeated flags, preservation of unrelated options, and the unchanged caller argument list.
+The runner still forces `--tb=no`; choosing another traceback style does not change that policy.
+`example-flag-data` checks that literal `--tb=long` and `--tb long` strings remain unchanged as solution inputs, return values, and stdout.
+These focused checks replace replaying every scenario under all six traceback styles.
+
 ## Focused helper checks
 
 A few contracts are clearer without a full runner submission:
