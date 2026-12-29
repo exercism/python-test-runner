@@ -107,6 +107,61 @@ A few contracts are clearer without a full runner submission:
 These complement the goldens; the complete-response scenarios already check feature metadata for passing, failing, and error results.
 The separate stdout, syntax, and input regression modules also retain their existing focused checks.
 
+## Walkthrough: collection checks
+
+[The collection driver][collection-driver] checks the final collected item order using the real reporter and real pytest items.
+It does not execute the collected exercise tests or compare a `results.json` response.
+A direct list comparison makes the collection contract visible without introducing a full-response golden with unrelated fields.
+
+The `native-parameters-and-class` case follows this path:
+
+1. The driver creates a temporary directory for `order.json` and selects [the native cases][native-collection-cases].
+2. It launches [the collection helper][collection-helper] in a fresh Python subprocess, with the fixture directory as its working directory and the runner root on `PYTHONPATH`.
+3. The helper calls pytest with `--collect-only`, the real `ResultsReporter`, and `CollectionRecorder`.
+4. The reporter applies its collection ordering.
+5. The recorder's hook wrapper resumes after collection modification and writes the final `item.name` list to `order.json`.
+6. The driver checks the subprocess exit code and compares that list with the expected names in its parameter table.
+
+The fixture deliberately puts `z` names before `a` names in source order.
+Its parameter IDs also put `second` before `first`, and its module-scoped fixture exercises pytest's parameter grouping.
+The expected list therefore checks definition order, stable parameter ties, and the reporter's final ordering after fixture grouping.
+It is not an alphabetical-sort test.
+
+The other two cases use module docstrings and a text doctest file.
+They prove that those real collected item types can pass through the collection logic.
+They do not establish doctest execution, per-example reporting, or failure formatting.
+
+If the subprocess assertion fails, its captured `stdout` and `stderr` are included in the failure to show the inner pytest error.
+If the name-list assertion fails, compare the lists for missing items, changed IDs, or changed order before editing the expectation.
+A passing collection check is not evidence that the collected test bodies pass.
+
+## Walkthrough: source checks
+
+[The source driver][source-driver] contains both text-golden comparisons and a direct source-association checks.
+These are different from the full-response goldens: the expected artifact is a `method body`, not a full runner response.
+
+[The multiline assertion example][multiline-source], follows this path:
+
+1. The driver finds the Python fixture through its `source-examples/*.py` parameter list.
+2. `load_function()` imports that fixture module and retrieves `SourceTest.test_source`.
+3. Importing runs the module's imports, class definitions, and decorators; it does not call the test method.
+4. A fresh `SourceExtractor` inspects the actual callable and extracts its body.
+5. The driver reads [the matching text golden][multiline-golden], removes trailing newline characters, and compares the strings exactly.
+
+The example's multiline assertion must include its closing parenthesis.
+The expected text excludes the method header and preserves the body's relative indentation.
+Other fixtures protect branches, cleanup blocks, adjacent methods, initial comments, aliases, inherited/decorated callables, signatures, and multiline strings.
+The fixture layout is intentional; formatting a single-line or adjacent-method example can remove the condition that it tests.
+
+The separate `test_same_named_callables_keep_their_own_source_in_one_run` check sends functions from different fixtures through one extractor.
+Their function names are identical, but their bodies differ.
+This catches source caches or lookup rules that confuse same-named callables; it is not a cache-performance benchmark.
+
+If a text comparison fails, inspect the returned source and the `.py`/`.txt` pair together.
+An empty result can indicate unavailable source or a parsing/inspection problem; a truncated or wrong body points to boundaries or callable association.
+This check **does not execute the body's assertions**, so it cannot establish the exercise solution's correctness.
+Only change the text golden when the intended reported body has changed, rather than recording whatever a broken extractor returned.
+
 ## Running the suite
 
 From the repository root, use the production Docker configuration:
@@ -115,5 +170,41 @@ From the repository root, use the production Docker configuration:
 ./bin/run-tests-in-docker.sh
 ```
 
+### Running collection and source checks
+
+To run `test_collection.py` and `test_test_code.py` without the full suite, use the commands below.
+
+Build the image from the repository root if it is not already current:
+
+```sh
+docker build -t exercism/python-test-runner .
+```
+
+Then run the two drivers in the production image:
+
+```sh
+docker run --rm \
+  --network none \
+  --read-only \
+  --mount type=bind,src="${PWD}/test",dst=/opt/test-runner/test \
+  --mount type=tmpfs,dst=/tmp \
+  --workdir /opt/test-runner \
+  --entrypoint pytest \
+  exercism/python-test-runner \
+  -q test/test_collection.py test/test_test_code.py
+```
+
+Keep the same writable test-directory mount used by the shared suite; the container root remains read-only.
+To run one group, keep only its driver path at the end of the command.
+To narrow things further, append `-k multiline_assertion` for that single source example or `-k module-doctests` for that specific collection case.
+These checks use the production plugin settings without enabling extra fixtures or installing additional packages.
+
 CI builds the same Dockerfile and runs the shared suite automatically.
-No additional packages or plugins are needed for the coverage batch.
+No additional packages or plugins are needed for coverage.
+
+[collection-driver]: test_collection.py
+[collection-helper]: collection-examples/check_collection.py
+[native-collection-cases]: collection-examples/native_cases.py
+[source-driver]: test_test_code.py
+[multiline-source]: source-examples/multiline_assertion.py
+[multiline-golden]: source-examples/multiline_assertion.txt
