@@ -1,12 +1,12 @@
-# Runner tests
+# Runner Tests
 
-## Full-response goldens
+## Full-Response Golden Files ("goldens")
 
 Most end-to-end checks use an `example-*` directory containing a solution, its test module, and an expected `results.json`.
 Some scenarios also provide `.meta/config.json` and helper files.
-The shared driver in `test_runner.py` runs the scenario and compares the complete parsed JSON response with its golden.
-JSON layout and object-key order do not matter; fields, values, strings, and result-array order do.
-A scenario that intentionally produces a failing or error response is still a passing runner test when it matches the golden.
+The shared driver in `test_runner.py` runs the exercise scenario and compares the complete parsed JSON response with its golden file.
+JSON layout and object-key order do not matter; `fields`, `values`, `strings`, and `result-array` order do.
+A scenario that intentionally produces a failing or `error` response is still a passing runner test when it matches the golden file.
 
 For examples from the coverage batch, see:
 
@@ -19,7 +19,7 @@ The `broken.py` files in the syntax scenarios intentionally contain invalid Pyth
 They are fixture inputs, not modules to import directly or collect as runner tests.
 The existing `example-*` exclusion in `pytest.ini` keeps them out of outer test discovery.
 
-## Runtime subtest identity
+## Runtime Subtest Identity
 
 `example-runtime-subtests` checks `unittest` and `native-pytest` `subtests` that share a label, use labels containing parentheses, or have no message label at all.
 The `complete-response` golden keeps each round's outcome and output separate, including a failed round followed by a passing one.
@@ -28,7 +28,7 @@ Children's internal identities combine the full parent node ID with a per-parent
 Display labels are taken from the `subtest` context and are not used as dictionary keys.
 Parent/child classification also remains independent of label text when formatting `concept-exercise` results.
 
-## Source-text goldens
+## Source-Text Goldens
 
 Each Python example in `source-examples/` has a matching `.txt` file containing its expected complete method body.
 `test_test_code.py` loads the authored fixture callable and compares extracted text with that golden.
@@ -42,7 +42,7 @@ The goldens cover complete statements, trailing branches, nested subtests, adjac
 A separate check exercises same-named functions with different bodies through one extractor instance.
 Doctest and custom/generated-item source require their own adapters; this function adapter does not infer test origin or rewrite submitted source.
 
-## Native pytest exercise samples
+## Native pytest Exercise Samples
 
 The `example-native-*` directories contain copies of five practice and three concept exercise examples and tests.
 The source content snapshot is commit `1129af20f14134752dd4f2da8480e34617641e88` of `exercism/python`.
@@ -67,7 +67,7 @@ Source text and native display names are reviewed in their own complete-response
 `example-native-output-pass` protects stdout from an ordinary passing function and an all-passing native subtest group, including parent output before, between, and after children.
 The parameterized and class-based scenarios below extend this first sample; coverage remains representative rather than exhaustive for every plugin or runtime-generated test.
 
-## Parameterized and class-based native tests
+## Parameterized and Class-Based Native Tests
 
 `example-native-parameters` parameterizes Space Age's eight existing planet cases, preserving their exact-equality assertions and example implementation.
 A separate, explicitly labeled pass/fail/pass group deliberately uses one wrong expectation to check independent case IDs, outcomes, stdout, and source association.
@@ -76,7 +76,7 @@ The cases from one test function share source; the two parameterized functions r
 The empty-matrix method is inherited from an uncollected base class; the zero-neighbor method receives its original matrix from a class-defined fixture.
 Content originals are unchanged, and exercise modernization remains separate.
 
-## Collection order
+## Collection Order
 
 The runner keeps collected test files in their supplied order, then uses pytest's source locations to order tests within each file.
 Parameterized cases sharing a location retain their collected order.
@@ -87,7 +87,7 @@ Its file and method names deliberately disagree with the intended order.
 Those collection-only checks do not establish complete result-reporting support for those styles.
 Existing concept-exercise JSON presentation remains governed by task IDs and names.
 
-## Traceback flags and JSON
+## Traceback Flags and JSON
 
 Every full-response golden runs with the normal runner settings.
 Four additional comparisons check that `--tb=long` and `--tb long` preserve the complete golden JSON for a failing test and a collection error.
@@ -96,18 +96,57 @@ The runner still forces `--tb=no`; choosing another traceback style does not cha
 `example-flag-data` checks that literal `--tb=long` and `--tb long` strings remain unchanged as solution inputs, return values, and stdout.
 These focused checks replace replaying every scenario under all six traceback styles.
 
-## Focused helper checks
+## Maintaining Result Serialization
+
+`runner/data.py` builds a public response explicitly instead of recursively converting every `dataclass` field with `asdict()`.
+This avoids traversing and copying internal result data just to produce JSON.
+`Test.as_dict()` defines the per-test fields for both ordinary `tests` and `subtests`.
+`Results.as_json()` defines the session `fields` and retains display-name formatting and result ordering.
+Adding a `dataclass field` alone does not add it to the response.
+
+When a public response field is added or changed:
+
+1. Update `Test.as_dict()` for a `test field`, or the response dictionary in `Results.as_json()` for a `session field`.
+2. Define any omission rule **_explicitly_** and preserve existing behavior for other fields.
+3. Update the fully populated fixture in `test_public_result_fields_are_included_in_populated_responses` in `test_data.py` so new fields are exercised even if the default would omit it.
+4. Update affected full-response goldens for the intended response change and run the focused checks and complete test suite.
+
+The field-coverage check compares the public `dataclass field` names with the emitted keys for a populated `session`, ordinary `test`, and `subtest`.
+A new public `field` missing from serialization causes an assertion failure that names the serializer to update.
+Internal `fields` use a leading underscore and remain outside that public-field comparison.
+Serializers do not emit internal `fields` automatically.
+The complete-response goldens protect `field values`, omission behavior, labels, and ordering.
+The repeatability check separately protects the original result objects and their list order from in-place formatting or sorting.
+
+For the focused checks, use the production Docker command below with the current image:
+
+```sh
+docker run --rm \
+  --network none \
+  --read-only \
+  --mount type=bind,src="${PWD}/test",dst=/opt/test-runner/test \
+  --mount type=tmpfs,dst=/tmp \
+  --workdir /opt/test-runner \
+  --entrypoint pytest \
+  exercism/python-test-runner \
+  -q test/test_data.py
+```
+
+Rebuild the image after changing runner source, as described under Running the Suite.
+
+## Focused Helper Checks
 
 A few contracts are clearer without a full runner submission:
 
-- `test_data.py` checks that separate results do not share mutable feature defaults.
+- `test_data.py` checks independent mutable feature defaults, serialization field coverage, and repeatable serialization that leaves result objects unchanged.
 - `test_utils.py` checks slug and directory validation, including inputs rejected before a results file can be written.
 - `test_error_formatting.py` checks cyclic exception chains and paths outside the solution root directly.
 
-These complement the goldens; the complete-response scenarios already check feature metadata for passing, failing, and error results.
-The separate stdout, syntax, and input regression modules also retain their existing focused checks.
+These complement the goldens.
+Complete-response scenarios already check feature metadata for `passing`, `failing`, and `error` results.
+The separate `stdout`, `syntax`, and `input` regression modules also retain their existing focused checks.
 
-## Walkthrough: collection checks
+## Walkthrough: Collection Checks
 
 [The collection driver][collection-driver] checks the final collected item order using the real reporter and real pytest items.
 It does not execute the collected exercise tests or compare a `results.json` response.
@@ -135,7 +174,7 @@ If the subprocess assertion fails, its captured `stdout` and `stderr` are includ
 If the name-list assertion fails, compare the lists for missing items, changed IDs, or changed order before editing the expectation.
 A passing collection check is not evidence that the collected test bodies pass.
 
-## Walkthrough: source checks
+## Walkthrough: Source Checks
 
 [The source driver][source-driver] contains both text-golden comparisons and a direct source-association checks.
 These are different from the full-response goldens: the expected artifact is a `method body`, not a full runner response.
@@ -162,7 +201,7 @@ An empty result can indicate unavailable source or a parsing/inspection problem;
 This check **does not execute the body's assertions**, so it cannot establish the exercise solution's correctness.
 Only change the text golden when the intended reported body has changed, rather than recording whatever a broken extractor returned.
 
-## Running the suite
+## Running the Suite
 
 From the repository root, use the production Docker configuration:
 
@@ -170,7 +209,7 @@ From the repository root, use the production Docker configuration:
 ./bin/run-tests-in-docker.sh
 ```
 
-### Running collection and source checks
+### Running Collection and Source Checks
 
 To run `test_collection.py` and `test_test_code.py` without the full suite, use the commands below.
 
@@ -204,7 +243,7 @@ No additional packages or plugins are needed for coverage.
 
 [collection-driver]: test_collection.py
 [collection-helper]: collection-examples/check_collection.py
+[multiline-golden]: source-examples/multiline_assertion.txt
+[multiline-source]: source-examples/multiline_assertion.py
 [native-collection-cases]: collection-examples/native_cases.py
 [source-driver]: test_test_code.py
-[multiline-source]: source-examples/multiline_assertion.py
-[multiline-golden]: source-examples/multiline_assertion.txt

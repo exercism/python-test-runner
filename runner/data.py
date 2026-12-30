@@ -1,7 +1,7 @@
 """
 Datatypes to support the Python test runner.
 """
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from json import JSONEncoder, dumps
 from typing import Any, List, NewType, Optional
@@ -101,6 +101,21 @@ class Test:
         self._update(Status.ERROR, message)
 
 
+    def as_dict(self):
+        """Build a fresh response dictionary without recursively copying the dataclass.
+
+        New public Test/Subtest fields must be added here deliberately, including
+        any omission rule. Update the populated-response check in test_data.py.
+        """
+        result = {"name": self.name, "status": self.status.name.lower()}
+        if self.message not in (None, "", " "):
+            result["message"] = self.message
+        result["test_code"] = self.test_code
+        result["task_id"] = self.task_id
+        if self.output not in (None, "", " "):
+            result["output"] = self.output
+        return result
+
     def is_passing(self):
         """
         Check if the test is currently passing.
@@ -148,19 +163,6 @@ class Results:
         self.status = Status.ERROR
         self.message = message
 
-    @staticmethod
-    def _factory(items):
-        result = {}
-        for key, value in items:
-            if key == "_output" or key in {"message", "output", "subtest"} and value in (None, "", " "):
-                continue
-
-            if isinstance(value, Status):
-                value = value.name.lower()
-
-            result[key] = value
-        return result
-
     def as_json(self):
         """
         -  Trim off the TestClass name and test_ prefix from each test_name.
@@ -174,10 +176,19 @@ class Results:
 
 
         trim_name = compile(r'^(.+)(Test\.test_)')
-        results = asdict(self, dict_factory=self._factory)
+        # New public Results fields belong here; Test/Subtest fields go in
+        # Test.as_dict(). Update test_data.py and the affected response goldens.
+        # Explicit dictionaries avoid asdict() traversing/copying internal data.
+        results = {
+            "features": self.features,
+            "status": self.status.name.lower(),
+        }
+        if self.message not in (None, "", " "):
+            results["message"] = self.message
+        results["tests"] = [test.as_dict() for test in self.tests]
         concept_exercise = False
 
-        for test, item in zip(self.tests, results["tests"]):
+        for test, item in zip(self.tests, results["tests"], strict=True):
 
             if not isinstance(test, Subtest) and item["task_id"] > 0:
                 item["name"] = sub(trim_name, '\\1 > ', item["name"]).replace('_', ' ') + "~"
